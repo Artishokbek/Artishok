@@ -1,0 +1,1068 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>SHOK — Shaxsiy sayt</title>
+  <meta name="description" content="Shaxsiy sayt: suniy intellekt, videolar, o'yinlar, xizmatlar va murojaat">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Caveat:wght@700&family=Fredoka:wght@400;600&family=Orbitron:wght@700&family=Pacifico&family=Righteous&display=swap" rel="stylesheet">
+  <style>
+/* SHOK — style.css */
+:root{
+  --c1:#22c55e; --c2:#ef4444; --c3:#3b82f6; --bg:#05070a; --ink:#f8fafc;
+  --line:rgba(255,255,255,.2); --r:26px; --ease:cubic-bezier(.2,.8,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:"Fredoka",system-ui,sans-serif;color:var(--ink);min-height:100vh;overflow-x:hidden;
+  background-color:var(--bg);
+  background-image:
+    radial-gradient(900px 500px at 0% -10%,color-mix(in srgb,var(--c1) 30%,transparent),transparent 70%),
+    radial-gradient(800px 500px at 110% 110%,color-mix(in srgb,var(--c2) 28%,transparent),transparent 70%),
+    radial-gradient(700px 400px at 50% 120%,color-mix(in srgb,var(--c3) 22%,transparent),transparent 70%);
+  background-attachment:fixed;
+}
+.hidden{display:none!important}
+.muted{opacity:.75}
+.panel-pad{padding:18px;margin-top:18px}
+
+/* ---------- Glass ---------- */
+.glass{
+  background:linear-gradient(135deg,rgba(255,255,255,.14),rgba(255,255,255,.03));
+  backdrop-filter:blur(16px) saturate(170%);-webkit-backdrop-filter:blur(16px) saturate(170%);
+  border:1px solid var(--line);border-radius:var(--r);
+  box-shadow:0 12px 40px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.25);
+}
+.glass-btn{
+  appearance:none;cursor:pointer;color:var(--ink);font:inherit;font-weight:600;font-size:15px;
+  padding:12px 22px;border-radius:999px;border:1px solid var(--line);
+  background:linear-gradient(135deg,rgba(255,255,255,.28),rgba(255,255,255,.04));
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 8px 24px rgba(0,0,0,.3);
+  transition:transform .45s var(--ease),box-shadow .45s var(--ease);
+}
+.glass-btn:hover{transform:translateY(-3px) scale(1.04);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 14px 34px color-mix(in srgb,var(--c1) 35%,transparent)}
+.glass-btn:active{transform:scale(.94)}
+.glass-btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
+.glass-btn.big{width:100%;padding:16px 30px;font-size:17px}
+.x{position:absolute;top:12px;right:12px;padding:8px 14px}
+
+/* ---------- Hover animatsiyalari (10 xil, tasodifiy) ---------- */
+@keyframes a1{0%,100%{transform:rotate(0)}25%{transform:rotate(-5deg)}75%{transform:rotate(5deg)}}
+@keyframes a2{0%,100%{box-shadow:0 0 0 transparent}50%{box-shadow:0 0 30px var(--c1),0 0 60px var(--c1)}}
+@keyframes a3{from{filter:hue-rotate(0)}to{filter:hue-rotate(360deg)}}
+@keyframes a4{from{transform:perspective(400px) rotateX(0)}to{transform:perspective(400px) rotateX(360deg)}}
+@keyframes a5{0%,100%{transform:translateY(0)}30%{transform:translateY(-14px)}60%{transform:translateY(-6px)}}
+@keyframes a6{0%,100%{transform:scale(1)}30%{transform:scale(1.2,.8)}60%{transform:scale(.9,1.1)}}
+@keyframes a7{0%,100%{transform:translate(0)}20%{transform:translate(-3px,2px)}40%{transform:translate(3px,-2px)}60%{transform:translate(-2px,-1px)}80%{transform:translate(2px,1px)}}
+@keyframes a8{0%{transform:scale(1)}50%{transform:scale(1.12)}100%{transform:scale(1)}}
+@keyframes a9{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-8px) rotate(3deg)}}
+@keyframes a10{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+[class*="anim-"]{animation-duration:.7s;animation-timing-function:ease}
+.anim-1{animation-name:a1}.anim-2{animation-name:a2}.anim-3{animation-name:a3}.anim-4{animation-name:a4}.anim-5{animation-name:a5}
+.anim-6{animation-name:a6}.anim-7{animation-name:a7}.anim-8{animation-name:a8}.anim-9{animation-name:a9}.anim-10{animation-name:a10}
+
+/* ---------- Shriftlar (har so'z boshqa oilada) ---------- */
+.f-bangers{font-family:"Bangers",cursive;font-weight:400}
+.f-caveat{font-family:"Caveat",cursive}
+.f-fredoka{font-family:"Fredoka",sans-serif}
+.f-orbitron{font-family:"Orbitron",sans-serif}
+.f-pacifico{font-family:"Pacifico",cursive}
+.f-righteous{font-family:"Righteous",sans-serif}
+
+/* ---------- Kirish ---------- */
+.gate{position:fixed;inset:0;z-index:90;display:grid;place-items:center;padding:16px;background:var(--bg)}
+.gate-card{width:min(94vw,580px);padding:28px;text-align:center;animation:pop .7s var(--ease)}
+.gate-title{font-size:48px;letter-spacing:2px;margin-bottom:6px;color:var(--c1)}
+.row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:18px}
+.design-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-top:18px}
+.design-card{border:1px solid var(--line);border-radius:20px;padding:12px 10px;cursor:pointer;color:var(--ink);background:rgba(255,255,255,.04);font:inherit;transition:transform .4s var(--ease)}
+.design-card:hover{transform:translateY(-4px) rotate(-1deg)}
+.design-swatch{height:70px;border-radius:14px;margin-bottom:8px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)}
+.form{display:grid;gap:12px;margin-top:18px}
+.form input,.form textarea,.form select{font:inherit;padding:14px 16px;border-radius:16px;border:1px solid var(--line);background:rgba(0,0,0,.35);color:var(--ink);outline:none;width:100%}
+.form textarea{min-height:90px;resize:vertical}
+.form input:focus,.form textarea:focus{border-color:var(--c1);box-shadow:0 0 0 3px color-mix(in srgb,var(--c1) 35%,transparent)}
+.err{color:#fca5a5;min-height:1em}
+
+/* ---------- Yuqori menyu ---------- */
+.profile{position:fixed;top:14px;left:14px;z-index:60;width:62px;height:62px;border-radius:50%;padding:0;border:1px solid var(--line);cursor:pointer;overflow:visible}
+.profile img,.avatar-fallback{width:100%;height:100%;border-radius:50%;object-fit:cover}
+.avatar-fallback{display:grid;place-items:center;font:400 26px "Bangers",cursive;background:var(--c1);color:#000}
+.tree{position:absolute;top:-22px;right:-14px;font-size:24px;display:none;transform:rotate(12deg)}
+.season-winter .tree{display:block}
+.topbar{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:50;width:min(calc(100vw - 110px),1120px);display:flex;align-items:center;gap:10px;padding:8px 10px 8px 16px;border-radius:999px}
+.brand{text-decoration:none;color:var(--ink)}
+.shok{font-family:"Bangers",cursive;font-size:34px;letter-spacing:2px;display:inline-flex}
+.shok span{display:inline-block;animation:bob 2.4s ease-in-out infinite}
+.shok span:nth-child(2){animation-delay:.2s}
+.shok span:nth-child(3){animation-delay:.4s;color:var(--c2)}
+.shok span:nth-child(4){animation-delay:.6s;color:var(--c1);text-shadow:0 0 14px var(--c1)}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px) rotate(-3deg)}}
+.navbar{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1;justify-content:flex-end}
+.navbar::-webkit-scrollbar{display:none}
+.navbar a{white-space:nowrap;color:var(--ink);text-decoration:none;padding:10px 14px;border-radius:999px;font-weight:600;font-size:14px;border:1px solid transparent;transition:background .3s,transform .4s var(--ease)}
+.navbar a:hover,.navbar a.active{background:rgba(255,255,255,.14);border-color:var(--line);transform:translateY(-2px)}
+
+/* ---------- Sahifalar ---------- */
+main{padding:120px 16px 150px;max-width:1120px;margin:0 auto}
+.page{display:none}
+.page.active{display:block;animation:page-in .9s var(--ease)}
+@keyframes page-in{from{opacity:0;transform:translateY(40px) scale(.97);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
+@keyframes pop{from{transform:scale(.7) translateY(30px);opacity:0}to{transform:none;opacity:1}}
+h1,h2,h3{font-family:"Bangers",cursive;letter-spacing:1px;font-weight:400}
+.hero{text-align:center;padding:30px 0}
+.hero-title{font-size:clamp(44px,9vw,104px);line-height:1}
+.hero-title span{display:inline-block;transition:transform .4s var(--ease)}
+.hero-title span:hover{transform:translateY(-8px) rotate(-4deg)}
+.hero-sub{margin-top:14px;font-size:clamp(16px,2.2vw,20px);opacity:.85}
+.section-title{font-size:clamp(40px,6vw,68px);margin-bottom:12px;line-height:1.05}
+.sub-title{font-size:30px;margin:18px 0 4px}
+.brush{position:relative;display:inline-block;color:#111;padding:0 .2em}
+.brush::before{content:"";position:absolute;inset:8% -4% 6%;background:#facc15;z-index:-1;transform:rotate(-2deg) skew(-6deg);border-radius:6px 14px 8px 12px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:24px}
+.chip{padding:10px 16px;border-radius:999px;font-weight:600;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:22px}
+.grid.one-col{grid-template-columns:1fr}
+.card{padding:22px;display:block;color:var(--ink);text-decoration:none;transition:transform .5s var(--ease)}
+.card:hover{transform:translateY(-6px)}
+.card h3{font-size:28px;margin-bottom:6px}
+.card p{opacity:.85;line-height:1.5;word-break:break-word}
+.card .price{font-family:"Orbitron",sans-serif;font-size:22px;margin:6px 0}
+.prompt{font-family:ui-monospace,monospace;font-size:14px;background:rgba(0,0,0,.35);padding:10px;border-radius:12px;margin:8px 0}
+.list{display:grid;gap:8px;margin:10px 0}
+.ad-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px;border-radius:14px;background:rgba(255,255,255,.06)}
+.stars{display:flex;justify-content:center;gap:6px}
+.stars button{background:none;border:none;font-size:32px;cursor:pointer;color:#555;transition:transform .3s var(--ease)}
+.stars button:hover{transform:scale(1.2)}
+.stars button.on{color:#facc15;text-shadow:0 0 12px #facc15}
+.bar{height:10px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden;margin:6px 0 12px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--c1),var(--c2));transition:width 1.1s var(--ease)}
+.game-frame{width:100%;height:60vh;border:0;border-radius:var(--r);background:rgba(0,0,0,.4);margin:16px 0}
+.glass-btn.prime{background:linear-gradient(135deg,var(--c1),var(--c3));color:#041006;font-weight:700;border-color:transparent;box-shadow:0 10px 28px color-mix(in srgb,var(--c1) 45%,transparent),inset 0 1px 0 rgba(255,255,255,.6)}
+#play-html,#play-css{width:100%;min-height:110px;font:14px ui-monospace,monospace;padding:12px;border-radius:16px;border:1px solid var(--line);background:rgba(0,0,0,.35);color:var(--ink);margin-bottom:10px;resize:vertical}
+.chat-log{max-height:200px;overflow:auto;display:grid;gap:8px;margin-top:12px}
+.msg{padding:10px 14px;border-radius:16px;max-width:85%;line-height:1.4}
+.msg.me{justify-self:end;background:rgba(255,255,255,.15)}
+.msg.bot{justify-self:start;background:color-mix(in srgb,var(--c1) 25%,transparent)}
+
+/* ---------- Maxsus tugma (chap pastda) ---------- */
+.secret{position:fixed;left:14px;bottom:14px;z-index:40;width:74px;height:74px;border-radius:22px;border:1px solid var(--line);background:rgba(0,0,0,.4);color:rgba(255,255,255,.6);font:400 12px/1.05 "Bangers",cursive;letter-spacing:1px;cursor:default;padding:0}
+
+/* ---------- Maskot ---------- */
+.mascot{position:fixed;right:18px;bottom:18px;width:104px;height:104px;z-index:45;touch-action:none;cursor:grab;filter:drop-shadow(0 12px 18px rgba(0,0,0,.4));animation:float 3.2s ease-in-out infinite}
+.mascot:active{cursor:grabbing}
+.mascot svg{width:100%;height:100%}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.mascot-panel{position:fixed;right:18px;bottom:134px;width:min(92vw,380px);max-height:70vh;overflow:auto;padding:18px;z-index:46;animation:pop .5s var(--ease)}
+
+/* ---------- Modal ---------- */
+.modal{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.55);backdrop-filter:blur(6px);display:grid;place-items:center;padding:16px}
+.modal-card{width:min(94vw,520px);max-height:86vh;overflow:auto;padding:26px;position:relative;animation:pop .6s var(--ease)}
+.modal-card h2{font-size:36px;margin-bottom:10px}
+.wrong{font-size:18px;line-height:1.5;padding-right:40px;margin-bottom:18px}
+.modal-card label{display:grid;gap:6px;margin-top:10px}
+.modal-card select{font:inherit;padding:10px;border-radius:12px;background:rgba(0,0,0,.35);color:var(--ink);border:1px solid var(--line)}
+
+/* ---------- Qor (faqat Qishda) ---------- */
+.snow{position:fixed;inset:0;pointer-events:none;z-index:1;display:none;opacity:.35;background-image:radial-gradient(circle,#fff 1.5px,transparent 2px);background-size:60px 60px;animation:fall 8s linear infinite}
+.season-winter .snow{display:block}
+@keyframes fall{to{background-position:0 300px}}
+
+/* ---------- Harakatni kamaytirish ---------- */
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+
+/* ---------- Telefon ---------- */
+@media (max-width:700px){
+  .profile{width:52px;height:52px}
+  .topbar{top:82px;width:calc(100vw - 24px);flex-wrap:wrap;border-radius:26px;justify-content:center}
+  .navbar{width:100%;justify-content:flex-start}
+  main{padding-top:200px}
+  .shok{font-size:26px}
+  .secret{width:62px;height:62px;font-size:10px}
+  .mascot{width:86px;height:86px}
+  .mascot-panel{bottom:112px}
+}
+
+</style>
+</head>
+<body>
+  <div class="snow" aria-hidden="true"></div>
+
+  <!-- KIRISH: til → dizayn → akkount -->
+  <section id="gate" class="gate">
+    <div class="gate-card glass">
+      <div class="step" data-step="1">
+        <h2 class="f-bangers gate-title">SHOK</h2>
+        <p class="muted" data-i18n="gate_lang">Tilni tanlang</p>
+        <div class="row">
+          <button class="glass-btn" data-setlang="uz">O'zbekcha</button>
+          <button class="glass-btn" data-setlang="en">English</button>
+          <button class="glass-btn" data-setlang="ru">Русский</button>
+        </div>
+      </div>
+
+      <div class="step hidden" data-step="2">
+        <h2 class="f-bangers gate-title" data-i18n="gate_design">Dizaynni tanlang</h2>
+        <p class="muted" data-i18n="gate_design_sub">Bu tanlov faqat sizning brauzeringizda ko'rinadi</p>
+        <div class="design-grid" id="design-grid"></div>
+      </div>
+
+      <div class="step hidden" data-step="3">
+        <h2 class="f-bangers gate-title" data-i18n="gate_login">Akkount bilan kirish</h2>
+        <form id="login-form" class="form" autocomplete="off">
+          <input name="nick" placeholder="@nikname" data-i18n-ph="ph_nick" maxlength="20" required>
+          <input name="email" type="email" placeholder="Email" data-i18n-ph="ph_email" required>
+          <input name="pass" type="password" placeholder="Parol" data-i18n-ph="ph_pass" minlength="6" required>
+          <button class="glass-btn big" type="submit" data-i18n="gate_enter">Saytga kirish</button>
+          <p class="err" id="login-err"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <div id="app" class="hidden">
+    <!-- Profil (chap yuqori) -->
+    <button class="profile glass" id="profile-btn" aria-label="Profil">
+      <img src="avatar.jpg" alt="" id="avatar" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+      <span class="avatar-fallback" style="display:none">A</span>
+      <span class="tree" aria-hidden="true">🎄</span>
+    </button>
+
+    <!-- Yuqori menyu -->
+    <header class="topbar glass">
+      <a href="#home" class="brand" aria-label="SHOK">
+        <span class="shok"><span>S</span><span>H</span><span class="k-bolt">O</span><span class="k-bolt">K</span></span>
+      </a>
+      <nav class="navbar" id="navbar" aria-label="Asosiy"></nav>
+    </header>
+
+    <main>
+      <!-- Bosh sahifa -->
+      <section id="home" class="page">
+        <div class="hero">
+          <h1 class="hero-title" data-fx>Bu sayt siz uchun</h1>
+          <p class="hero-sub" data-i18n="hero_sub">Suniy intellekt, videolar, o'yinlar va xizmatlar — bir joyda.</p>
+          <div class="chips" id="features"></div>
+        </div>
+      </section>
+
+      <!-- Shaxsiy reklama (kanallar) -->
+      <section id="ads" class="page">
+        <h2 class="section-title" data-fx data-i18n="ads_t">Shaxsiy reklama</h2>
+        <div class="grid" id="channels"></div>
+      </section>
+
+      <!-- Xizmatlar -->
+      <section id="services" class="page">
+        <h2 class="section-title" data-fx data-i18n="services_t">Xizmatlar</h2>
+        <h3 class="f-bangers sub-title">Prompt</h3>
+        <div class="grid" id="prompts"></div>
+        <h3 class="f-bangers sub-title">Master prompt</h3>
+        <div class="glass card" id="master"></div>
+        <h3 class="f-bangers sub-title">Sinov maydoni</h3>
+        <div class="glass panel-pad">
+          <p class="muted">HTML va CSS kodini yozing, natijani pastda ko'ring.</p>
+          <textarea id="play-html" placeholder="<h1>Salom</h1>"></textarea>
+          <textarea id="play-css" placeholder="h1 { color: #22c55e; }"></textarea>
+          <button class="glass-btn big prime" id="play-run" type="button">Ishga tushirish</button>
+          <iframe id="play-frame" class="game-frame" sandbox="allow-scripts" title="Sinov maydoni"></iframe>
+        </div>
+        <div class="grid">
+          <div class="card glass">
+            <h3>Til o'rganish</h3>
+            <p>Ingliz va rus tili darsliklari keyingi bosqichda qo'shiladi.</p>
+          </div>
+          <div class="card glass">
+            <h3>Musiqa va video</h3>
+            <p>Suno va Flow bilan to'liq integratsiya uchun ularning API kaliti kerak bo'ladi.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Videolar -->
+      <section id="videos" class="page">
+        <h2 class="section-title" data-fx data-i18n="videos_t">Videolar</h2>
+        <form id="video-form" class="glass form panel-pad">
+          <input name="title" placeholder="Sarlavha" maxlength="80" required>
+          <input name="url" type="url" placeholder="Video havolasi (https://...)" required>
+          <button class="glass-btn big" type="submit">Qo'shish</button>
+        </form>
+        <div class="grid" id="video-list"></div>
+      </section>
+
+      <!-- O'yinlar -->
+      <section id="games" class="page">
+        <h2 class="section-title" data-fx data-i18n="games_t">O'yinlar</h2>
+        <iframe id="game-frame" class="game-frame" title="O'yinlar" loading="lazy"></iframe>
+        <p class="muted" id="game-note"></p>
+        <a class="glass-btn" href="https://yandex.com/games/" target="_blank" rel="noopener noreferrer">Yandex Games</a>
+      </section>
+
+      <!-- Reklama (pulli) -->
+      <section id="paid" class="page">
+        <h2 class="section-title" data-fx data-i18n="paid_t">Reklama</h2>
+        <div class="grid" id="ads-list"></div>
+      </section>
+
+      <!-- Sayt haqida -->
+      <section id="about" class="page">
+        <h2 class="section-title" data-fx data-i18n="about_t">Sayt haqida</h2>
+        <div class="glass card" id="rating-summary"></div>
+        <form id="review-form" class="glass form panel-pad">
+          <div class="stars" id="star-input"></div>
+          <textarea name="text" placeholder="Fikringizni yozing..." maxlength="400" required></textarea>
+          <button class="glass-btn big" type="submit">Yuborish</button>
+        </form>
+        <div class="grid" id="reviews"></div>
+      </section>
+
+      <!-- Murojaat -->
+      <section id="contact" class="page">
+        <h2 class="section-title" data-fx data-i18n="contact_t">Murojaat</h2>
+        <div class="grid" id="contacts"></div>
+      </section>
+    </main>
+
+    <!-- Admin kirish tugmasi (chap pastda) -->
+    <button class="secret" id="secret" aria-label="Saxiylar uchun">SAXIY<br>LAR<br>UCHUN</button>
+
+    <!-- Yordamchi maskot -->
+    <div id="mascot" class="mascot" role="button" tabindex="0" aria-label="Yordamchi">
+      <svg viewBox="0 0 200 200" aria-hidden="true">
+        <defs>
+          <radialGradient id="mg" cx="40%" cy="30%">
+            <stop offset="0" stop-color="#ffffff"/>
+            <stop offset=".5" stop-color="#d9fbe5"/>
+            <stop offset="1" stop-color="#86efac"/>
+          </radialGradient>
+        </defs>
+        <ellipse cx="100" cy="186" rx="58" ry="9" fill="rgba(0,0,0,.35)"/>
+        <path d="M42 84 L52 22 L90 62Z" fill="url(#mg)"/>
+        <path d="M158 84 L148 22 L110 62Z" fill="url(#mg)"/>
+        <circle cx="100" cy="110" r="72" fill="url(#mg)"/>
+        <ellipse cx="72" cy="112" rx="13" ry="17" fill="#111"/>
+        <ellipse cx="128" cy="112" rx="13" ry="17" fill="#111"/>
+        <circle cx="76" cy="105" r="5" fill="#fff"/>
+        <circle cx="132" cy="105" r="5" fill="#fff"/>
+        <ellipse cx="60" cy="135" rx="10" ry="6" fill="#fca5a5" opacity=".8"/>
+        <ellipse cx="140" cy="135" rx="10" ry="6" fill="#fca5a5" opacity=".8"/>
+        <path d="M88 138 Q100 150 112 138" stroke="#111" stroke-width="4" fill="none" stroke-linecap="round"/>
+      </svg>
+    </div>
+
+    <div id="mascot-panel" class="glass mascot-panel hidden">
+      <h3 class="f-bangers sub-title" data-i18n="plans">Tariflar</h3>
+      <div class="grid one-col" id="plans"></div>
+      <div id="chat-log" class="chat-log"></div>
+      <form id="chat-form" class="form">
+        <input name="q" placeholder="Savol yozing..." data-i18n-ph="chat_ph" maxlength="300" required>
+        <button class="glass-btn" type="submit" data-i18n="send">Yuborish</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Umumiy oyna (modal) -->
+  <div id="modal" class="modal hidden">
+    <div class="glass modal-card">
+      <button class="glass-btn x" id="modal-close" aria-label="Yopish">✕</button>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <script>
+/* SHOK — script.js */
+(() => {
+  'use strict';
+
+  /* ---------- Yordamchilar ---------- */
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+  const el = (tag, cls) => { const e = document.createElement(tag); if (cls) e.className = cls; return e; };
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const clamp = (v, a, b) => Math.min(Math.max(v, a), Math.max(a, b));
+  const safeUrl = u => (/^https?:\/\//i.test(u || '') ? u : '#');
+  const load = (k, d) => { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } };
+  const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* xotira o'chirilgan bo'lishi mumkin */ } };
+  async function sha(s) {
+    const d = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s));
+    return Array.from(new Uint8Array(d), b => b.toString(16).padStart(2, '0')).join('');
+  }
+  async function copyText(s) {
+    try { await navigator.clipboard.writeText(s); }
+    catch (e) { const ta = el('textarea'); ta.value = s; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); }
+  }
+
+  /* ---------- Sozlamalar (egasi shu yerda o'zgartiradi) ---------- */
+  const CONFIG = {
+    // Admin hash = sha256("nikname|email|parol"), email kichik harflarda. Parolni kodga yozmang.
+    ADMIN_HASH: 'REPLACE_WITH_SHA256',
+    EMAIL_CHANGE_LIMIT: 3,
+    GAME_EMBED: '', // Yandex Games o'yinining embed havolasi
+    CHANNELS: [
+      { name: 'YouTube', url: 'https://www.youtube.com/', note: 'Asosiy kanal' },
+      { name: 'Instagram', url: 'https://www.instagram.com/', note: 'Kundalik lavhalar' },
+      { name: 'Telegram', url: 'https://t.me/', note: 'Yangiliklar kanali' },
+      { name: 'TikTok', url: 'https://www.tiktok.com/', note: 'Qisqa videolar' },
+      { name: 'Facebook', url: 'https://www.facebook.com/', note: '' },
+      { name: 'Discord', url: 'https://discord.com/', note: 'Jamoa serveri' },
+      { name: 'Roblox', url: 'https://www.roblox.com/', note: '' },
+      { name: 'Free Fire', url: '#', note: 'Havolani kiriting' },
+      { name: 'MCModHub', url: '#', note: 'Havolani kiriting' }
+    ],
+    CONTACTS: [
+      { name: 'Telefon', url: 'tel:+998000000000' },
+      { name: 'Telegram', url: 'https://t.me/' },
+      { name: 'Instagram', url: 'https://www.instagram.com/' },
+      { name: 'Facebook', url: 'https://www.facebook.com/' },
+      { name: 'Discord', url: 'https://discord.com/' }
+    ],
+    PLANS: [
+      { name: 'Tekin', price: '0 $', desc: "Asosiy funksiyalar, cheklangan imkoniyatlar" },
+      { name: '2 oylik', price: '2 167 $', desc: "Kengaytirilgan xizmatlar va reklama" },
+      { name: '3 yillik', price: '3 679 $', desc: "Eng to'liq paket, eng yaxshi narx" }
+    ],
+    PROMPTS: [
+      { title: 'Rasm (portret)', text: 'Cinematic portrait of a young woman in soft neon green light, 85mm lens, shallow depth of field, ultra detailed, 8k' },
+      { title: 'Video (shahar)', text: 'Drone shot over a neon-lit city at night, slow motion, cinematic lighting, rain reflections, 4k' },
+      { title: 'Musiqa', text: 'Upbeat synthwave track, 120 BPM, driving bass, nostalgic pads, 1980s night-drive mood' },
+      { title: 'Logotip', text: 'Minimal bold logo of a lightning bolt inside a rounded square, flat design, green and black, vector' },
+      { title: 'Anime avatar', text: 'Cute anime-style 3D character, soft fluffy look, big sparkling eyes, pastel mint background, studio lighting' },
+      { title: 'Rasm (tabiat)', text: 'Misty mountain lake at sunrise, red and blue sky, photorealistic, wide angle, golden hour' }
+    ],
+    FEATURES: [
+      'Suniy intellekt bilan gaplashish', "Qiziqarli videolar ko'rish", 'Kanalingizni reklama qilish',
+      'Tekin promptlar olish', "Ingliz va rus tillarini o'rganish", 'Kerakli saytlar topish',
+      'Musiqa yaratish', 'Rasm yaratish', 'Video yaratish', 'Kanallarga obuna bo\'lish',
+      "O'yinlar o'ynash", 'Minecraft launcher yuklash', "O'yin modlarini yuklash", 'Pul ishlash',
+      'Muallifga pul tashlash', "Arzon sovg'alar olish", 'Jamoaga qo\'shilish', 'Do\'stlar bilan tanishish',
+      'Buyurtma olish', 'Shunday sayt yaratish'
+    ],
+    MASTER_PROMPT: "You are an expert front-end designer and developer. Build a complete personal website as three separate files: index.html, style.css and script.js. Use semantic HTML5, responsive layout (16px side gutter, no horizontal scroll on phones), and CSS custom properties for a 5-theme palette (green, red, blue, black, multicolor). Create a glass-style header with rounded pill buttons: Home, Personal ads, Services, Videos, Games, Ads, About, Contact. Add smooth page transitions, 10 different hover animations chosen at random per button, and 10 different click sounds generated with the Web Audio API. Headings should mix at least 5 Google font families, with one highlighted keyword drawn like a yellow brush stroke. Keep body text readable (Fredoka or system-ui). Include a draggable mascot, a pricing modal, a copy-to-clipboard prompt library, a rating system with star summary and percentage bars, and a hidden admin panel protected by a SHA-256 hash (never plain-text passwords). Store data with localStorage and explain where a backend is needed. Return the full code of all three files, with comments in English.",
+    FONTS: ['f-bangers', 'f-pacifico', 'f-orbitron', 'f-fredoka', 'f-righteous', 'f-caveat']
+  };
+
+  /* ---------- Tillar ---------- */
+  let lang = load('lang', 'uz');
+  const L = {
+    uz: {
+      nav_home: 'Bosh sahifa', nav_ads: 'Shaxsiy reklama', nav_services: 'Xizmatlar', nav_videos: 'Videolar',
+      nav_games: "O'yinlar", nav_paid: 'Reklama', nav_about: 'Sayt haqida', nav_contact: 'Murojaat',
+      gate_lang: 'Tilni tanlang', gate_design: 'Dizaynni tanlang', gate_design_sub: "Bu tanlov faqat sizning brauzeringizda ko'rinadi",
+      gate_login: 'Akkount bilan kirish', gate_enter: 'Saytga kirish', ph_nick: '@nikname', ph_email: 'Email', ph_pass: 'Parol',
+      hero_sub: "Suniy intellekt, videolar, o'yinlar va xizmatlar — bir joyda.",
+      copy: 'Nusxa olish', copied: 'Nusxa olindi ✓', choose: 'Tanlash', profile: 'Profil', logout: 'Chiqish',
+      save: 'Saqlash', settings: 'Sozlamalar', lang_label: 'Til', theme_label: 'Dizayn', sound_label: 'Tovush',
+      email_limit: "Email faqat 3 marta almashtiriladi", bad_nick: "Nikname @ bilan boshlanib, 3–20 ta harf yoki raqamdan iborat bo'lsin",
+      login_fail: "Nikname band yoki ma'lumot noto'g'ri", wrong_page: "Siz adashdingiz. Saytdan chiqish uchun ESC tugmasini bosing.",
+      no_ads: "Hozircha reklama yo'q", chat_ph: 'Savol yozing...', send: 'Yuborish', rate: 'baho', plans: 'Tariflar',
+      admin_nosetup: "Admin paroli hali sozlanmagan", ads_t: 'Shaxsiy reklama', services_t: 'Xizmatlar', videos_t: 'Videolar',
+      games_t: "O'yinlar", paid_t: 'Reklama', about_t: 'Sayt haqida', contact_t: 'Murojaat'
+    },
+    en: {
+      nav_home: 'Home', nav_ads: 'Personal ads', nav_services: 'Services', nav_videos: 'Videos', nav_games: 'Games',
+      nav_paid: 'Ads', nav_about: 'About', nav_contact: 'Contact',
+      gate_lang: 'Choose language', gate_design: 'Choose design', gate_design_sub: 'This choice is visible only in your browser',
+      gate_login: 'Sign in with account', gate_enter: 'Enter site', ph_nick: '@nickname', ph_email: 'Email', ph_pass: 'Password',
+      hero_sub: 'AI, videos, games and services — in one place.', copy: 'Copy', copied: 'Copied ✓', choose: 'Choose',
+      profile: 'Profile', logout: 'Log out', save: 'Save', settings: 'Settings', lang_label: 'Language', theme_label: 'Design',
+      sound_label: 'Sound', email_limit: 'Email can be changed only 3 times', bad_nick: 'Nickname must start with @ and have 3–20 letters or digits',
+      login_fail: 'Nickname is taken or data is wrong', wrong_page: 'Wrong page. Press ESC to go back.', plans: 'Plans',
+      chat_ph: 'Type a question...', send: 'Send', rate: 'rating', nav_ads_t: 'Personal ads'
+    },
+    ru: {
+      nav_home: 'Главная', nav_ads: 'Личная реклама', nav_services: 'Услуги', nav_videos: 'Видео', nav_games: 'Игры',
+      nav_paid: 'Реклама', nav_about: 'О сайте', nav_contact: 'Связаться',
+      gate_lang: 'Выберите язык', gate_design: 'Выберите дизайн', gate_design_sub: 'Выбор виден только в вашем браузере',
+      gate_login: 'Вход в аккаунт', gate_enter: 'Войти на сайт', ph_nick: '@никнейм', ph_email: 'Email', ph_pass: 'Пароль',
+      hero_sub: 'ИИ, видео, игры и услуги — в одном месте.', copy: 'Копировать', copied: 'Скопировано ✓', choose: 'Выбрать',
+      profile: 'Профиль', logout: 'Выйти', save: 'Сохранить', settings: 'Настройки', lang_label: 'Язык', theme_label: 'Дизайн',
+      sound_label: 'Звук', email_limit: 'Email можно менять только 3 раза', bad_nick: 'Никнейм должен начинаться с @ и содержать 3–20 букв или цифр',
+      login_fail: 'Никнейм занят или данные неверны', wrong_page: 'Вы ошиблись. Нажмите ESC, чтобы вернуться.', plans: 'Тарифы',
+      chat_ph: 'Напишите вопрос...', send: 'Отправить', rate: 'оценка'
+    }
+  };
+  const t = k => (L[lang] && L[lang][k]) || L.uz[k] || k;
+
+  /* ---------- Dizaynlar (5 xil) ---------- */
+  const THEMES = {
+    neon:    { name: { uz: 'Neon yashil', en: 'Neon green', ru: 'Неон зелёный' }, c1: '#22c55e', c2: '#16a34a', c3: '#86efac', bg: '#031009' },
+    crimson: { name: { uz: 'Qizil olov', en: 'Crimson', ru: 'Багрянец' }, c1: '#ef4444', c2: '#b91c1c', c3: '#fca5a5', bg: '#120304' },
+    ocean:   { name: { uz: "Ko'k okean", en: 'Ocean', ru: 'Океан' }, c1: '#3b82f6', c2: '#1d4ed8', c3: '#93c5fd', bg: '#030819' },
+    noir:    { name: { uz: 'Qora tun', en: 'Noir', ru: 'Ноир' }, c1: '#f5f5f5', c2: '#737373', c3: '#d4d4d4', bg: '#000000' },
+    triad:   { name: { uz: 'Uch rang', en: 'Triad', ru: 'Триада' }, c1: '#22c55e', c2: '#ef4444', c3: '#3b82f6', bg: '#07070d' }
+  };
+  function applyTheme(id) {
+    const th = THEMES[id] || THEMES.neon;
+    const s = document.documentElement.style;
+    s.setProperty('--c1', th.c1); s.setProperty('--c2', th.c2); s.setProperty('--c3', th.c3); s.setProperty('--bg', th.bg);
+    document.body.style.backgroundColor = th.bg;
+    document.body.dataset.theme = id;
+  }
+
+  /* ---------- Fasl (oy bo'yicha) ---------- */
+  function season() {
+    const m = new Date().getMonth();
+    const s = [11, 0, 1].includes(m) ? 'winter' : [2, 3, 4].includes(m) ? 'spring' : [5, 6, 7].includes(m) ? 'summer' : 'autumn';
+    document.body.classList.add('season-' + s);
+  }
+
+  /* ---------- Har so'zga boshqa shrift ---------- */
+  function fxWords() {
+    $$('[data-fx]').forEach(e => {
+      const words = e.textContent.trim().split(/\s+/);
+      e.innerHTML = words.map((w, i) => `<span class="${CONFIG.FONTS[i % CONFIG.FONTS.length]}">${esc(w)}</span>`).join(' ');
+    });
+  }
+
+  /* ---------- Ovoz: 10 xil, click'da tasodifiy ---------- */
+  let actx = null, lastSound = -1, lastAnim = -1;
+  let soundOn = load('sound', true);
+  function ctx() {
+    if (!actx) { const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null; actx = new AC(); }
+    if (actx.state === 'suspended') actx.resume();
+    return actx;
+  }
+  function tone(c, o) {
+    const { type = 'sine', f0 = 440, f1 = 440, dur = 0.15, vol = 0.12, when = 0 } = o;
+    const t0 = c.currentTime + when;
+    const osc = c.createOscillator(), g = c.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(f0, t0);
+    osc.frequency.exponentialRampToValueAtTime(Math.max(f1, 20), t0 + dur);
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.exponentialRampToValueAtTime(vol, t0 + 0.012);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    osc.connect(g); g.connect(c.destination);
+    osc.start(t0); osc.stop(t0 + dur + 0.05);
+  }
+  const SOUNDS = [
+    c => tone(c, { type: 'sine', f0: 520, f1: 1040, dur: .18 }),
+    c => { tone(c, { type: 'triangle', f0: 660, f1: 660, dur: .08 }); tone(c, { type: 'triangle', f0: 880, f1: 880, dur: .12, when: .07 }); },
+    c => tone(c, { type: 'square', f0: 300, f1: 120, dur: .12, vol: .06 }),
+    c => [523, 659, 784, 1046].forEach((f, i) => tone(c, { f0: f, f1: f, dur: .14, when: i * .06 })),
+    c => tone(c, { type: 'sawtooth', f0: 1200, f1: 200, dur: .2, vol: .05 }),
+    c => tone(c, { f0: 200, f1: 600, dur: .25, vol: .18 }),
+    c => { tone(c, { type: 'triangle', f0: 800, f1: 800, dur: .05, vol: .2 }); tone(c, { type: 'triangle', f0: 400, f1: 400, dur: .05, vol: .2, when: .06 }); },
+    c => [0, .05, .1].forEach(w => tone(c, { type: 'square', f0: 1500, f1: 900, dur: .04, vol: .04, when: w })),
+    c => { tone(c, { f0: 392, f1: 784, dur: .35, vol: .1 }); tone(c, { f0: 588, f1: 1176, dur: .35, vol: .05, when: .04 }); },
+    c => { tone(c, { type: 'triangle', f0: 150, f1: 300, dur: .1, vol: .25 }); tone(c, { f0: 900, f1: 1400, dur: .2, vol: .08, when: .05 }); }
+  ];
+  function playClick() {
+    if (!soundOn) return;
+    const c = ctx(); if (!c) return;
+    let i;
+    do { i = Math.floor(Math.random() * SOUNDS.length); } while (i === lastSound);
+    lastSound = i;
+    SOUNDS[i](c);
+  }
+
+  /* ---------- Hover animatsiyasi: har safar tasodifiy, bir xil emas ---------- */
+  const ANIM_SEL = '.glass-btn, .card, .navbar a, .chip, .design-card';
+  let hovered = null;
+  function randomAnim(node) {
+    let i;
+    do { i = 1 + Math.floor(Math.random() * 10); } while (i === lastAnim);
+    lastAnim = i;
+    for (let k = 1; k <= 10; k++) node.classList.remove('anim-' + k);
+    void node.offsetWidth; // animatsiyani qayta boshlash
+    node.classList.add('anim-' + i);
+  }
+  document.addEventListener('pointerover', e => {
+    const node = e.target.closest ? e.target.closest(ANIM_SEL) : null;
+    if (node && node !== hovered) { hovered = node; randomAnim(node); }
+    if (!node) hovered = null;
+  });
+  document.addEventListener('click', e => {
+    const node = e.target.closest ? e.target.closest('button, a, .design-card') : null;
+    if (!node || node.classList.contains('secret')) return; // maxfiy tugmada tovush yo'q
+    playClick();
+  }, true);
+
+  /* ---------- Kirish oqimi ---------- */
+  const gate = $('#gate'), app = $('#app');
+  function goStep(n) {
+    $$('.step', gate).forEach(s => s.classList.toggle('hidden', Number(s.dataset.step) !== n));
+  }
+  function renderDesignGrid() {
+    const g = $('#design-grid');
+    g.innerHTML = '';
+    Object.entries(THEMES).forEach(([id, th]) => {
+      const b = el('button', 'design-card');
+      b.innerHTML = `<div class="design-swatch" style="background:linear-gradient(135deg,${th.c1},${th.c2} 60%,${th.bg})"></div><span></span>`;
+      b.querySelector('span').textContent = th.name[lang] || th.name.uz;
+      b.onclick = () => { save('theme', id); applyTheme(id); goStep(3); };
+      g.appendChild(b);
+    });
+  }
+  $$('[data-setlang]').forEach(b => b.addEventListener('click', () => { setLang(b.dataset.setlang); goStep(2); }));
+
+  function normNick(v) { const s = v.trim(); return s.startsWith('@') ? s : '@' + s; }
+  function nickOk(s) { return /^@[A-Za-z0-9_]{3,19}$/.test(s); }
+
+  $('#login-form').addEventListener('submit', async e => {
+    e.preventDefault();
+    const f = e.target;
+    const nick = normNick(f.nick.value);
+    const email = f.email.value.trim().toLowerCase();
+    const pass = f.pass.value;
+    const err = $('#login-err');
+    err.textContent = '';
+    if (!nickOk(nick)) { err.textContent = t('bad_nick'); return; }
+    let hash;
+    try { hash = await sha(pass); } catch (x) { err.textContent = 'Brauzer shifrlashni qo\'llab-quvvatlamaydi (HTTPS kerak).'; return; }
+    const users = load('users', []);
+    const found = users.find(u => u.nick.toLowerCase() === nick.toLowerCase());
+    if (found) {
+      if (found.passHash !== hash || found.email !== email) { err.textContent = t('login_fail'); return; }
+    } else {
+      users.push({ nick, email, passHash: hash, created: Date.now(), emailChanges: 0 });
+      save('users', users);
+    }
+    save('session', { nick, email });
+    f.reset();
+    enterApp();
+  });
+
+  function enterApp() {
+    save('visits', load('visits', 0) + 1);
+    gate.classList.add('hidden');
+    app.classList.remove('hidden');
+    renderAll();
+  }
+
+  /* ---------- Menyu va sahifalar ---------- */
+  const navbar = $('#navbar');
+  const DEFAULT_NAV = [
+    { id: 'home' }, { id: 'ads' }, { id: 'services' }, { id: 'videos' },
+    { id: 'games' }, { id: 'paid' }, { id: 'about' }, { id: 'contact' }
+  ];
+  function renderNav() {
+    const items = load('nav', null) || DEFAULT_NAV;
+    navbar.innerHTML = '';
+    items.forEach(it => {
+      const a = el('a');
+      a.href = it.href || ('#' + it.id);
+      if (it.href) { a.target = '_blank'; a.rel = 'noopener noreferrer'; }
+      a.textContent = it.label || t('nav_' + it.id);
+      navbar.appendChild(a);
+    });
+    route();
+  }
+  function route() {
+    const id = (location.hash || '#home').slice(1);
+    const node = document.getElementById(id);
+    const page = node && node.classList.contains('page') ? id : 'home';
+    $$('.page').forEach(p => p.classList.toggle('active', p.id === page));
+    $$('.navbar a').forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + page));
+  }
+  window.addEventListener('hashchange', route);
+
+  function renderFeatures() {
+    const box = $('#features');
+    box.innerHTML = '';
+    CONFIG.FEATURES.forEach((f, i) => {
+      const c = el('div', 'chip glass');
+      c.textContent = (i + 1) + '. ' + f;
+      box.appendChild(c);
+    });
+  }
+  function renderChannels() {
+    const box = $('#channels');
+    box.innerHTML = '';
+    CONFIG.CHANNELS.forEach(c => {
+      const a = el('a', 'card glass');
+      a.href = safeUrl(c.url);
+      a.target = '_blank'; a.rel = 'noopener noreferrer';
+      a.innerHTML = `<h3>${esc(c.name)}</h3><p>${esc(c.note || '')}</p>`;
+      box.appendChild(a);
+    });
+  }
+  function renderPrompts() {
+    const box = $('#prompts');
+    box.innerHTML = '';
+    CONFIG.PROMPTS.forEach(p => {
+      const c = el('div', 'card glass');
+      c.innerHTML = `<h3>${esc(p.title)}</h3><p class="prompt">${esc(p.text)}</p><button class="glass-btn copy">${t('copy')}</button>`;
+      const btn = c.querySelector('.copy');
+      btn.onclick = async () => {
+        await copyText(p.text);
+        btn.textContent = t('copied');
+        setTimeout(() => { btn.textContent = t('copy'); }, 1500);
+      };
+      box.appendChild(c);
+    });
+  }
+  function renderMaster() {
+    const box = $('#master');
+    box.innerHTML = '<p class="prompt"></p><button class="glass-btn copy"></button>';
+    box.querySelector('.prompt').textContent = CONFIG.MASTER_PROMPT;
+    const btn = box.querySelector('button');
+    btn.textContent = t('copy');
+    btn.onclick = async () => {
+      await copyText(CONFIG.MASTER_PROMPT);
+      btn.textContent = t('copied');
+      setTimeout(() => { btn.textContent = t('copy'); }, 1500);
+    };
+  }
+  function renderPlans() {
+    const box = $('#plans');
+    box.innerHTML = '';
+    CONFIG.PLANS.forEach(p => {
+      const c = el('div', 'card glass');
+      c.innerHTML = `<h3>${esc(p.name)}</h3><p class="price">${esc(p.price)}</p><p>${esc(p.desc)}</p><button class="glass-btn prime">${t('choose')}</button>`;
+      c.querySelector('button').onclick = () => { location.hash = '#contact'; closePanel(); };
+      box.appendChild(c);
+    });
+  }
+  function renderAds() {
+    const ads = load('ads', []);
+    const box = $('#ads-list');
+    box.innerHTML = '';
+    if (!ads.length) { box.innerHTML = `<p class="muted">${t('no_ads')}</p>`; return; }
+    ads.forEach(a => {
+      const c = el('a', 'card glass');
+      c.href = safeUrl(a.link);
+      c.target = '_blank'; c.rel = 'noopener noreferrer';
+      c.innerHTML = (a.img ? `<img src="${esc(safeUrl(a.img))}" alt="" style="width:100%;border-radius:16px;margin-bottom:10px">` : '') +
+        `<h3>${esc(a.title)}</h3><p>${esc(a.text || '')}</p>`;
+      box.appendChild(c);
+    });
+  }
+  function renderVideos() {
+    const vids = load('videos', []);
+    const box = $('#video-list');
+    box.innerHTML = '';
+    vids.slice().reverse().forEach(v => {
+      const c = el('a', 'card glass');
+      c.href = safeUrl(v.url); c.target = '_blank'; c.rel = 'noopener noreferrer';
+      c.innerHTML = `<h3>${esc(v.title)}</h3><p>${esc(v.by || '')}</p>`;
+      box.appendChild(c);
+    });
+  }
+  function renderGames() {
+    const f = $('#game-frame');
+    if (CONFIG.GAME_EMBED) { f.src = CONFIG.GAME_EMBED; $('#game-note').textContent = ''; }
+    else { f.removeAttribute('src'); $('#game-note').textContent = "O'yin embed havolasi hali ulanmagan (CONFIG.GAME_EMBED)."; }
+  }
+  function renderContacts() {
+    const box = $('#contacts');
+    box.innerHTML = '';
+    CONFIG.CONTACTS.forEach(c => {
+      const a = el('a', 'card glass');
+      a.href = safeUrl(c.url.startsWith('tel:') ? '#' : c.url);
+      if (c.url.startsWith('tel:')) a.href = c.url;
+      a.target = '_blank'; a.rel = 'noopener noreferrer';
+      a.innerHTML = `<h3>${esc(c.name)}</h3>`;
+      box.appendChild(a);
+    });
+  }
+
+  /* ---------- Fikrlar va baholash ---------- */
+  let starVal = 5;
+  function renderStars() {
+    const box = $('#star-input');
+    box.innerHTML = '';
+    for (let i = 1; i <= 5; i++) {
+      const b = el('button');
+      b.type = 'button';
+      b.textContent = '★';
+      b.className = i <= starVal ? 'on' : '';
+      b.setAttribute('aria-label', i + ' ' + t('rate'));
+      b.onclick = () => { starVal = i; renderStars(); };
+      box.appendChild(b);
+    }
+  }
+  function renderReviews() {
+    const rev = load('reviews', []);
+    const avg = rev.length ? rev.reduce((a, r) => a + r.stars, 0) / rev.length : 0;
+    let bars = '';
+    for (let s = 5; s >= 1; s--) {
+      const n = rev.filter(r => r.stars === s).length;
+      const pct = rev.length ? Math.round(n / rev.length * 100) : 0;
+      bars += `<div>${s} ★ — ${pct}% (${n})<div class="bar"><i style="width:${pct}%"></i></div></div>`;
+    }
+    $('#rating-summary').innerHTML = `<h3>${avg.toFixed(1)} / 5 ★ · ${rev.length}</h3>${bars}`;
+    const box = $('#reviews');
+    box.innerHTML = '';
+    rev.slice().reverse().forEach(r => {
+      const c = el('div', 'card glass');
+      c.innerHTML = `<h3>${esc(r.nick)} · ${'★'.repeat(r.stars)}</h3><p>${esc(r.text)}</p>`;
+      box.appendChild(c);
+    });
+  }
+  $('#review-form').addEventListener('submit', e => {
+    e.preventDefault();
+    const session = load('session', null);
+    if (!session) return;
+    const text = e.target.text.value.trim();
+    if (!text) return;
+    const rev = load('reviews', []);
+    rev.push({ nick: session.nick, stars: starVal, text, date: Date.now() });
+    save('reviews', rev);
+    e.target.reset();
+    renderReviews();
+  });
+  $('#video-form').addEventListener('submit', e => {
+    e.preventDefault();
+    const f = e.target;
+    const url = f.url.value.trim();
+    if (!/^https?:\/\//i.test(url)) return;
+    const vids = load('videos', []);
+    vids.push({ title: f.title.value.trim(), url, by: (load('session', {}) || {}).nick || '' });
+    save('videos', vids);
+    f.reset();
+    renderVideos();
+  });
+
+  /* ---------- Maskot (sudrab olib yurish) ---------- */
+  const mascot = $('#mascot'), panel = $('#mascot-panel');
+  const mpos = load('mascot', null);
+  if (mpos) { mascot.style.left = mpos.x + 'px'; mascot.style.top = mpos.y + 'px'; mascot.style.right = 'auto'; mascot.style.bottom = 'auto'; }
+  let drag = null, moved = false;
+  mascot.addEventListener('pointerdown', e => {
+    const r = mascot.getBoundingClientRect();
+    drag = { dx: e.clientX - r.left, dy: e.clientY - r.top, x0: e.clientX, y0: e.clientY };
+    moved = false;
+    mascot.setPointerCapture(e.pointerId);
+  });
+  mascot.addEventListener('pointermove', e => {
+    if (!drag) return;
+    if (!moved && Math.hypot(e.clientX - drag.x0, e.clientY - drag.y0) > 6) moved = true;
+    if (!moved) return;
+    mascot.style.left = clamp(e.clientX - drag.dx, 0, innerWidth - mascot.offsetWidth) + 'px';
+    mascot.style.top = clamp(e.clientY - drag.dy, 0, innerHeight - mascot.offsetHeight) + 'px';
+    mascot.style.right = 'auto'; mascot.style.bottom = 'auto';
+  });
+  mascot.addEventListener('pointerup', () => {
+    if (!drag) return;
+    const r = mascot.getBoundingClientRect();
+    if (moved) save('mascot', { x: r.left, y: r.top });
+    else { playClick(); togglePanel(); }
+    drag = null;
+  });
+  mascot.addEventListener('keydown', e => { if (e.key === 'Enter') togglePanel(); });
+  function togglePanel() { panel.classList.contains('hidden') ? openPanel() : closePanel(); }
+  function openPanel() { renderPlans(); panel.classList.remove('hidden'); }
+  function closePanel() { panel.classList.add('hidden'); }
+
+  function addMsg(who, text) {
+    const log = $('#chat-log');
+    const m = el('div', 'msg ' + who);
+    m.textContent = text;
+    log.appendChild(m);
+    log.scrollTop = log.scrollHeight;
+  }
+  function reply(q) {
+    const s = q.toLowerCase();
+    if (/narx|tarif|price|plan|tsen|pul/.test(s)) return "Tariflar: Tekin, 2 oylik — 2 167 $, 3 yillik — 3 679 $.";
+    if (/salom|assalom|hello|privet|привет/.test(s)) return 'Assalomu alaykum! Sizga qanday yordam bera olaman?';
+    if (/reklama/.test(s)) return "Reklama bo'limida pulli reklamalar ko'rsatiladi.";
+    if (/video/.test(s)) return "Videolar bo'limiga video havolasini qo'shishingiz mumkin.";
+    if (/murojaat|bog|aloqa|kontakt/.test(s)) return "Murojaat bo'limida barcha kanallarim bor.";
+    return "Savolingiz qabul qilindi. Cheksiz, to'liq AI javoblari uchun serverda AI API kaliti kerak bo'ladi (uni brauzer kodiga yozmang).";
+  }
+  $('#chat-form').addEventListener('submit', e => {
+    e.preventDefault();
+    const i = e.target.q;
+    const q = i.value.trim();
+    if (!q) return;
+    addMsg('me', q);
+    i.value = '';
+    setTimeout(() => addMsg('bot', reply(q)), 450);
+  });
+
+  /* ---------- Sinov maydoni (HTML + CSS) ---------- */
+  $('#play-run').addEventListener('click', () => {
+    const html = $('#play-html').value;
+    const css = $('#play-css').value;
+    $('#play-frame').srcdoc = `<!doctype html><html><head><meta charset="utf-8"><style>${css}</style></head><body>${html}</body></html>`;
+  });
+
+  /* ---------- Profil va sozlamalar ---------- */
+  $('#profile-btn').addEventListener('click', openProfile);
+  function openProfile() {
+    const s = load('session', null);
+    if (!s) return;
+    const users = load('users', []);
+    const u = users.find(x => x.nick === s.nick) || { emailChanges: 0 };
+    const left = Math.max(0, CONFIG.EMAIL_CHANGE_LIMIT - (u.emailChanges || 0));
+    openModal(`
+      <h2 class="f-bangers">${esc(s.nick)}</h2>
+      <form id="pf" class="form">
+        <input name="email" type="email" value="${esc(s.email)}" required>
+        <p class="muted">${t('email_limit')} (${left} / ${CONFIG.EMAIL_CHANGE_LIMIT})</p>
+        <button class="glass-btn big" type="submit" ${left <= 0 ? 'disabled' : ''}>${t('save')}</button>
+      </form>
+      <h3 style="margin-top:18px">${t('settings')}</h3>
+      <label>${t('lang_label')}
+        <select id="set-lang">
+          <option value="uz" ${lang === 'uz' ? 'selected' : ''}>O'zbekcha</option>
+          <option value="en" ${lang === 'en' ? 'selected' : ''}>English</option>
+          <option value="ru" ${lang === 'ru' ? 'selected' : ''}>Русский</option>
+        </select>
+      </label>
+      <label>${t('theme_label')}
+        <select id="set-theme">${Object.entries(THEMES).map(([id, th]) =>
+          `<option value="${id}" ${load('theme', 'neon') === id ? 'selected' : ''}>${esc(th.name[lang] || th.name.uz)}</option>`).join('')}
+        </select>
+      </label>
+      <label style="display:flex;align-items:center;gap:8px"><input type="checkbox" id="set-sound" ${soundOn ? 'checked' : ''} style="width:auto"> ${t('sound_label')}</label>
+      <button class="glass-btn big" id="logout" style="margin-top:18px">${t('logout')}</button>
+    `);
+    $('#pf').addEventListener('submit', async e => {
+      e.preventDefault();
+      const email = e.target.email.value.trim().toLowerCase();
+      const list = load('users', []);
+      const me = list.find(x => x.nick === s.nick);
+      if (!me || (me.emailChanges || 0) >= CONFIG.EMAIL_CHANGE_LIMIT) return;
+      if (email !== me.email) { me.email = email; me.emailChanges = (me.emailChanges || 0) + 1; }
+      save('users', list);
+      save('session', { nick: s.nick, email });
+      openProfile();
+    });
+    $('#set-lang').onchange = e => { setLang(e.target.value); openProfile(); };
+    $('#set-theme').onchange = e => { save('theme', e.target.value); applyTheme(e.target.value); };
+    $('#set-sound').onchange = e => { soundOn = e.target.checked; save('sound', soundOn); };
+    $('#logout').onclick = () => { localStorage.removeItem('session'); closeModal(); location.reload(); };
+  }
+
+  /* ---------- Modal ---------- */
+  const modal = $('#modal'), mbody = $('#modal-body');
+  function openModal(html) { mbody.innerHTML = html; modal.classList.remove('hidden'); }
+  function closeModal() { modal.classList.add('hidden'); mbody.innerHTML = ''; }
+  $('#modal-close').onclick = closeModal;
+  modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeModal(); closePanel(); } });
+
+  /* ---------- Maxfiy kirish (admin) ---------- */
+  $('#secret').addEventListener('click', () => {
+    openModal(`<p class="wrong">${t('wrong_page')}</p>
+      <button class="glass-btn" id="a-btn" style="position:absolute;left:14px;bottom:14px;width:46px;height:46px;padding:0;font-family:'Bangers',cursive;font-size:22px">A</button>`);
+    $('#a-btn').onclick = openAdminLogin;
+  });
+  function openAdminLogin() {
+    openModal(`<h2 class="f-bangers">Admin</h2>
+      <form id="admin-form" class="form">
+        <input name="nick" placeholder="Nikname" required>
+        <input name="email" type="email" placeholder="Gmail" required>
+        <input name="pass" type="password" placeholder="Parol" required>
+        <button class="glass-btn big" type="submit">${t('gate_enter')}</button>
+        <p class="err" id="admin-err"></p>
+      </form>`);
+    $('#admin-form').addEventListener('submit', async e => {
+      e.preventDefault();
+      const f = e.target;
+      const err = $('#admin-err');
+      if (CONFIG.ADMIN_HASH.startsWith('REPLACE')) { err.textContent = t('admin_nosetup'); return; }
+      const h = await sha(f.nick.value.trim() + '|' + f.email.value.trim().toLowerCase() + '|' + f.pass.value);
+      if (h === CONFIG.ADMIN_HASH) openAdmin(); else err.textContent = t('login_fail');
+    });
+  }
+  function openAdmin() {
+    const users = load('users', []);
+    const ads = load('ads', []);
+    openModal(`
+      <h2 class="f-bangers">Admin paneli</h2>
+      <div class="grid" style="grid-template-columns:repeat(3,1fr);margin-top:0">
+        <div class="card glass"><h3>${load('visits', 0)}</h3><p>Kirishlar</p></div>
+        <div class="card glass"><h3>${users.length}</h3><p>Ro'yxatdan o'tganlar</p></div>
+        <div class="card glass"><h3>${load('reviews', []).length}</h3><p>Fikrlar</p></div>
+      </div>
+      <h3 style="margin-top:16px">Foydalanuvchilar</h3>
+      <div class="list">${users.map(u => `<div class="ad-row"><span>${esc(u.nick)} — ${esc(u.email)}</span><span class="muted">${new Date(u.created).toLocaleDateString()}</span></div>`).join('') || '<p class="muted">Hozircha yo\'q</p>'}</div>
+      <h3 style="margin-top:16px">Reklama qo'shish</h3>
+      <form id="ad-form" class="form">
+        <input name="title" placeholder="Sarlavha" required>
+        <input name="text" placeholder="Matn">
+        <input name="link" placeholder="https://..." required>
+        <input name="img" placeholder="Rasm havolasi (ixtiyoriy)">
+        <button class="glass-btn big" type="submit">Qo'shish</button>
+      </form>
+      <div class="list">${ads.map((a, i) => `<div class="ad-row"><span>${esc(a.title)}</span><button class="glass-btn" data-del-ad="${i}">O'chirish</button></div>`).join('')}</div>
+      <h3 style="margin-top:16px">Menyu qo'shish</h3>
+      <form id="nav-form" class="form">
+        <input name="label" placeholder="Nom" maxlength="20" required>
+        <input name="href" placeholder="https://..." required>
+        <button class="glass-btn big" type="submit">Qo'shish</button>
+      </form>
+      <p class="muted" style="margin-top:14px">Parollar hech qachon saqlanmaydi va ko'rsatilmaydi. Ma'lumotlar hozircha shu brauzerda saqlanadi; hamma tashrif buyuruvchilar uchun umumiy saqlash uchun backend (masalan, Supabase yoki Vercel KV) kerak.</p>
+    `);
+    $('#ad-form').addEventListener('submit', e => {
+      e.preventDefault();
+      const f = e.target;
+      const list = load('ads', []);
+      list.push({ title: f.title.value.trim(), text: f.text.value.trim(), link: f.link.value.trim(), img: f.img.value.trim() });
+      save('ads', list);
+      renderAds();
+      openAdmin();
+    });
+    $('#nav-form').addEventListener('submit', e => {
+      e.preventDefault();
+      const f = e.target;
+      const href = f.href.value.trim();
+      if (!/^https?:\/\//i.test(href)) return;
+      const items = load('nav', null) || DEFAULT_NAV.slice();
+      items.push({ label: f.label.value.trim(), href });
+      save('nav', items);
+      renderNav();
+      openAdmin();
+    });
+    $$('[data-del-ad]').forEach(b => b.onclick = () => {
+      const list = load('ads', []);
+      list.splice(Number(b.dataset.delAd), 1);
+      save('ads', list);
+      renderAds();
+      openAdmin();
+    });
+  }
+
+  /* ---------- Til va umumiy yangilash ---------- */
+  function applyI18n() {
+    $$('[data-i18n]').forEach(e => { e.textContent = t(e.dataset.i18n); });
+    $$('[data-i18n-ph]').forEach(e => { e.placeholder = t(e.dataset.i18nPh); });
+  }
+  function setLang(code) {
+    lang = code;
+    save('lang', code);
+    document.documentElement.lang = code;
+    applyI18n();
+    renderDesignGrid();
+    renderAll();
+  }
+  function renderAll() {
+    renderNav();
+    renderFeatures();
+    renderChannels();
+    renderPrompts();
+    renderMaster();
+    renderPlans();
+    renderAds();
+    renderVideos();
+    renderGames();
+    renderContacts();
+    renderStars();
+    renderReviews();
+    applyI18n();
+  }
+
+  /* ---------- Ishga tushirish ---------- */
+  function init() {
+    applyTheme(load('theme', 'neon'));
+    season();
+    fxWords();
+    document.documentElement.lang = lang;
+    applyI18n();
+    renderDesignGrid();
+    if (load('session', null)) enterApp();
+    else goStep(1);
+  }
+  init();
+})();
+
+</script>
+</body>
+</html>

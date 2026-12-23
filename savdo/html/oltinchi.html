@@ -1,0 +1,551 @@
+<!doctype html>
+<html lang="uz" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="JOHA — Ultra-Premium Creative AI & Tech Studio. Next-Gen Web Solutions, 3D Interactive Experiences & AI Generation.">
+  <title>JOHA — Creative AI & Web Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/oltinchi.css">
+</head>
+<body>
+  <!-- BACKGROUND FX & PARTICLES -->
+  <div class="bg" aria-hidden="true">
+    <canvas id="johaCanvas" class="bg-canvas"></canvas>
+    <div class="glow-orb orb-1"></div>
+    <div class="glow-orb orb-2"></div>
+    <div class="glow-orb orb-3"></div>
+    <div class="cyber-grid"></div>
+    <div class="noise-overlay"></div>
+  </div>
+
+  <!-- HEADER / NAVIGATION -->
+  <header class="hdr" id="mainHeader">
+    <a class="brand" href="#home" data-go="home">
+      <div class="brand-logo-wrap">
+        <div class="brand-cube">
+          <div class="cube-face f-front">J</div>
+          <div class="cube-face f-back">O</div>
+          <div class="cube-face f-right">H</div>
+          <div class="cube-face f-left">A</div>
+        </div>
+      </div>
+      <div class="brand-text">
+        <span class="brand-title">JOHA</span>
+        <span class="brand-tag">STUDIO</span>
+      </div>
+    </a>
+
+    <nav class="nav" aria-label="Asosiy menyu">
+      <button class="nav-link active" data-go="home" data-i18n="nav.home">Bosh sahifa</button>
+      <button class="nav-link" data-go="services" data-i18n="nav.services">Xizmatlar</button>
+      <button class="nav-link" data-go="showcase" data-i18n="nav.showcase">Portfolio</button>
+      <button class="nav-link" data-go="tech" data-i18n="nav.tech">Texnologiyalar</button>
+      <button class="nav-link" data-go="pricing" data-i18n="nav.pricing">Narxlar</button>
+      <button class="nav-link" data-go="contact" data-i18n="nav.contact">Aloqa</button>
+    </nav>
+
+    <div class="hdr-right">
+      <!-- Language Selector -->
+      <div class="lang-picker">
+        <button class="lang-btn active" data-lang="uz">UZ</button>
+        <button class="lang-btn" data-lang="en">EN</button>
+        <button class="lang-btn" data-lang="ru">RU</button>
+      </div>
+
+      <!-- Audio Controls -->
+      <button class="icon-btn" id="musicToggle" aria-pressed="false" title="Musiqa">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 18V5l10-2v13" stroke="currentColor" stroke-width="1.6"/><circle cx="7" cy="18" r="2" stroke="currentColor" stroke-width="1.6"/><circle cx="17" cy="16" r="2" stroke="currentColor" stroke-width="1.6"/></svg>
+      </button>
+      <label class="icon-btn upload-btn" title="Fayldan musiqa yuklash" for="musicFileInput">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 16V4m0 0l-4 4m4-4l4 4M5 20h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </label>
+      <input type="file" id="musicFileInput" accept="audio/*" hidden>
+      <button class="icon-btn" id="sfxToggle" aria-pressed="true" title="Ovoz effektlari">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M4 9v6h3l4 4V5L7 9H4z" stroke="currentColor" stroke-width="1.6"/><path class="sw" d="M16 9a4 4 0 010 6M19 6a8 8 0 010 12" stroke="currentColor" stroke-width="1.6"/></svg>
+      </button>
+
+      <button class="btn btn-primary magnet" data-go="contact">
+        <span data-i18n="hdr.cta">Loyihani boshlash</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 12h14m-6-6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+      <button class="burger" id="burgerBtn" aria-label="Menyu"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+
+  <!-- MOBILE MENU -->
+  <div class="mobile-nav" id="mobileNav">
+    <div class="mobile-nav-content">
+      <button class="mobile-link" data-go="home" data-i18n="nav.home">Bosh sahifa</button>
+      <button class="mobile-link" data-go="services" data-i18n="nav.services">Xizmatlar</button>
+      <button class="mobile-link" data-go="showcase" data-i18n="nav.showcase">Portfolio</button>
+      <button class="mobile-link" data-go="tech" data-i18n="nav.tech">Texnologiyalar</button>
+      <button class="mobile-link" data-go="pricing" data-i18n="nav.pricing">Narxlar</button>
+      <button class="mobile-link" data-go="contact" data-i18n="nav.contact">Aloqa</button>
+    </div>
+  </div>
+
+  <!-- NAVIGATION RAIL -->
+  <div class="side-rail">
+    <div class="rail-progress"><div class="rail-fill" id="railBar"></div></div>
+    <button class="rail-item active" data-go="home"><span>01</span></button>
+    <button class="rail-item" data-go="services"><span>02</span></button>
+    <button class="rail-item" data-go="showcase"><span>03</span></button>
+    <button class="rail-item" data-go="tech"><span>04</span></button>
+    <button class="rail-item" data-go="pricing"><span>05</span></button>
+    <button class="rail-item" data-go="contact"><span>06</span></button>
+  </div>
+
+  <!-- MAIN SCENE CONTAINER -->
+  <main class="viewport" id="viewport">
+    <div class="scene-wrapper" id="sceneWrapper">
+
+      <!-- SCENE 01: HERO -->
+      <section class="scene active" id="home" data-index="0">
+        <div class="scene-container hero-container">
+          <div class="hero-content">
+            <div class="badge-pill">
+              <span class="pulse-dot"></span>
+              <span data-i18n="hero.badge">JOHA CREATIVE AI STUDIO v3.0</span>
+            </div>
+            <h1 class="hero-heading">
+              <span class="h-line" data-i18n="hero.title1">RAQAMLI KELAJAKNI</span>
+              <span class="h-line text-gradient" data-i18n="hero.title2">BIZ BILAN YARATING.</span>
+            </h1>
+            <p class="hero-desc" data-i18n="hero.desc">
+              Joha Studio — zamonaviy Web3, Sun'iy Intelekt va 3D interaktiv yechimlar markazi. Cheksiz dizayn, super tezkorlik va yuqori darajadagi foydalanuvchi tajribasi.
+            </p>
+            <div class="hero-cta-group">
+              <button class="btn btn-primary btn-lg magnet" data-go="showcase">
+                <span data-i18n="hero.btn1">Portfolioni ko'rish</span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 12h14m-6-6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              </button>
+              <button class="btn btn-glass btn-lg magnet" data-go="services">
+                <span data-i18n="hero.btn2">Xizmatlarimiz</span>
+              </button>
+            </div>
+            <div class="hero-stats-row">
+              <div class="stat-card">
+                <strong class="stat-num" data-count="150">150+</strong>
+                <span data-i18n="hero.stat1">Muvaffaqiyatli loyiha</span>
+              </div>
+              <div class="stat-card">
+                <strong class="stat-num">99.9%</strong>
+                <span data-i18n="hero.stat2">Sifat va Mijoz Rizo</span>
+              </div>
+              <div class="stat-card">
+                <strong class="stat-num">24/7</strong>
+                <span data-i18n="hero.stat3">Professional Yordam</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hero 3D Interactive Core -->
+          <div class="hero-visual">
+            <div class="hologram-stage tilt3d" id="heroStage">
+              <div class="holo-core">
+                <div class="holo-ring r-outer"></div>
+                <div class="holo-ring r-mid"></div>
+                <div class="holo-ring r-inner"></div>
+                <div class="core-cube3d">
+                  <div class="c-face front">JOHA</div>
+                  <div class="c-face back">AI</div>
+                  <div class="c-face left">3D</div>
+                  <div class="c-face right">WEB</div>
+                  <div class="c-face top">DEV</div>
+                  <div class="c-face bottom">UX</div>
+                </div>
+              </div>
+              <div class="floating-chip fc-1">
+                <div class="fc-icon">⚡</div>
+                <div><span class="fc-label">SPEED</span><strong>0.2s Load</strong></div>
+              </div>
+              <div class="floating-chip fc-2">
+                <div class="fc-icon">🤖</div>
+                <div><span class="fc-label">ENGINE</span><strong>AI Accelerated</strong></div>
+              </div>
+              <div class="floating-chip fc-3">
+                <div class="fc-icon">🎨</div>
+                <div><span class="fc-label">DESIGN</span><strong>Prime 3D</strong></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="scroll-indicator">
+          <div class="mouse-icon">
+            <div class="wheel-dot"></div>
+          </div>
+          <span data-i18n="hero.scroll">Pastga suring</span>
+        </div>
+      </section>
+
+      <!-- SCENE 02: SERVICES -->
+      <section class="scene" id="services" data-index="1">
+        <div class="scene-container">
+          <div class="section-header">
+            <span class="sec-badge" data-i18n="services.badge">02 / XIZMATLAR</span>
+            <h2 class="sec-heading" data-i18n-html="services.title">Innovatsion Raqamli <span class="text-gradient">Yechimlar</span></h2>
+            <p class="sec-sub" data-i18n="services.sub">Har bir loyiha uchun eksklyuziv dizayn va ilg'or dasturlash texnologiyalari.</p>
+          </div>
+
+          <div class="services-grid">
+            <div class="service-card tilt3d">
+              <div class="srv-icon-box">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <h3 data-i18n="srv.1.title">3D Web & Interaktiv Saytlar</h3>
+              <p data-i18n="srv.1.desc">Three.js, WebGL va CSS3D yordamida harakatdagi, animatsiyaga boy va unutilmas saytlar yaratish.</p>
+              <ul class="srv-features">
+                <li data-i18n="srv.1.f1">✓ WebGL Renderers</li>
+                <li data-i18n="srv.1.f2">✓ Micro-animations & Motion</li>
+                <li data-i18n="srv.1.f3">✓ Interactive Audio & Sound FX</li>
+              </ul>
+            </div>
+
+            <div class="service-card tilt3d">
+              <div class="srv-icon-box cyan">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+              </div>
+              <h3 data-i18n="srv.2.title">Sun'iy Intelekt Integratsiyasi</h3>
+              <p data-i18n="srv.2.desc">OpenAI, Claude, Fal.ai va Custom API lar orqali aqlli botlar, generatorlar va AI platformalar.</p>
+              <ul class="srv-features">
+                <li data-i18n="srv.2.f1">✓ Custom AI Prompting</li>
+                <li data-i18n="srv.2.f2">✓ Real-time AI Generation</li>
+                <li data-i18n="srv.2.f3">✓ Multi-modal API Connections</li>
+              </ul>
+            </div>
+
+            <div class="service-card tilt3d">
+              <div class="srv-icon-box pink">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none"><path d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+              </div>
+              <h3 data-i18n="srv.3.title">UI/UX Prime Dizayn</h3>
+              <p data-i18n="srv.3.desc">Mukammal ranglar balansi, tipografika va qulay interfeys. Mobil va desktop moslashuvchanlik.</p>
+              <ul class="srv-features">
+                <li data-i18n="srv.3.f1">✓ Responsive Fluid Layout</li>
+                <li data-i18n="srv.3.f2">✓ Glassmorphism & Neon Design</li>
+                <li data-i18n="srv.3.f3">✓ User-centric Experience</li>
+              </ul>
+            </div>
+
+            <div class="service-card tilt3d">
+              <div class="srv-icon-box amber">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <h3 data-i18n="srv.4.title">Yuqori Tezlik va SEO</h3>
+              <p data-i18n="srv.4.desc">Lighthouse 100/100 ko'rsatkichlari, qidiruv tizimlarida yuqori o'rinlar va tezkor yuklanish.</p>
+              <ul class="srv-features">
+                <li data-i18n="srv.4.f1">✓ Speed Optimization</li>
+                <li data-i18n="srv.4.f2">✓ Modern Web Standards</li>
+                <li data-i18n="srv.4.f3">✓ Security & Clean Architecture</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCENE 03: SHOWCASE / PORTFOLIO -->
+      <section class="scene" id="showcase" data-index="2">
+        <div class="scene-container">
+          <div class="section-header space-between">
+            <div>
+              <span class="sec-badge" data-i18n="showcase.badge">03 / PORTFOLIO</span>
+              <h2 class="sec-heading" data-i18n-html="showcase.title">Tanlangan <span class="text-gradient">Loyihalar</span></h2>
+            </div>
+            <div class="filter-tabs">
+              <button class="filter-btn active" data-filter="all" data-i18n="filter.all">Barchasi</button>
+              <button class="filter-btn" data-filter="web3" data-i18n="filter.web3">Web3 & 3D</button>
+              <button class="filter-btn" data-filter="ai" data-i18n="filter.ai">AI Apps</button>
+              <button class="filter-btn" data-filter="ui" data-i18n="filter.ui">UI/UX</button>
+            </div>
+          </div>
+
+          <div class="showcase-grid">
+            <article class="portfolio-item tilt3d" data-category="web3">
+              <div class="portfolio-media item-1">
+                <div class="pf-overlay">
+                  <span class="pf-cat">WEB3 / 3D</span>
+                  <h4>Vektor Studio Platform</h4>
+                  <p data-i18n="pf.1.desc">3D Varoqlash va neon vizual effektli zamonaviy agentlik platformasi.</p>
+                  <button class="btn btn-sm btn-primary pf-preview-btn" data-modal="pf1"><span data-i18n="pf.view">Ko'rish</span></button>
+                </div>
+              </div>
+            </article>
+
+            <article class="portfolio-item tilt3d" data-category="ai">
+              <div class="portfolio-media item-2">
+                <div class="pf-overlay">
+                  <span class="pf-cat">AI / MEDIA</span>
+                  <h4>Artishok AI Video Generator</h4>
+                  <p data-i18n="pf.2.desc">Text-to-Video va Image-to-Video generatsiya tizimi. 2K sifat va API ulanish.</p>
+                  <button class="btn btn-sm btn-primary pf-preview-btn" data-modal="pf2"><span data-i18n="pf.view">Ko'rish</span></button>
+                </div>
+              </div>
+            </article>
+
+            <article class="portfolio-item tilt3d" data-category="ui">
+              <div class="portfolio-media item-3">
+                <div class="pf-overlay">
+                  <span class="pf-cat">DESIGN / UI</span>
+                  <h4>Nova Pulse Dashboard</h4>
+                  <p data-i18n="pf.3.desc">Real-vaqt analitikasi, 3D aylanuvchi panellar va WebAudio sintez soundbar.</p>
+                  <button class="btn btn-sm btn-primary pf-preview-btn" data-modal="pf3"><span data-i18n="pf.view">Ko'rish</span></button>
+                </div>
+              </div>
+            </article>
+
+            <article class="portfolio-item tilt3d" data-category="web3">
+              <div class="portfolio-media item-4">
+                <div class="pf-overlay">
+                  <span class="pf-cat">3D / INTERACTIVE</span>
+                  <h4>CyberVerse Portal</h4>
+                  <p data-i18n="pf.4.desc">Zarrachalar generatori va interaktiv audio-vizual immersiv olam.</p>
+                  <button class="btn btn-sm btn-primary pf-preview-btn" data-modal="pf4"><span data-i18n="pf.view">Ko'rish</span></button>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCENE 04: TECH STACK -->
+      <section class="scene" id="tech" data-index="3">
+        <div class="scene-container">
+          <div class="section-header">
+            <span class="sec-badge" data-i18n="tech.badge">04 / TEXNOLOGIYALAR</span>
+            <h2 class="sec-heading" data-i18n-html="tech.title">Barcha Qurilmalarda <span class="text-gradient">Kuchsiz Tezlik</span></h2>
+            <p class="sec-sub" data-i18n="tech.sub">Biz eng so'nggi zamonaviy kutubxonalar va sinovdan o'tgan freymvorklardan foydalanamiz.</p>
+          </div>
+
+          <div class="tech-layout">
+            <div class="tech-cards-column">
+              <div class="tech-card tilt3d">
+                <div class="tc-icon">⚙️</div>
+                <div>
+                  <h4 data-i18n="tech.1.title">HTML5, CSS33D & Canvas FX</h4>
+                  <p data-i18n="tech.1.desc">Hardware-accelerated animatsiyalar, zarrachalar fizikasi va 60 FPS silliqlik.</p>
+                </div>
+              </div>
+              <div class="tech-card tilt3d">
+                <div class="tc-icon">🎧</div>
+                <div>
+                  <h4 data-i18n="tech.2.title">Web Audio API Sound Engine</h4>
+                  <p data-i18n="tech.2.desc">Tugmalar uchun yoqimli WebAudio sintezi va moslashuvchan ambient musiqa pleyeri.</p>
+                </div>
+              </div>
+              <div class="tech-card tilt3d">
+                <div class="tc-icon">🌐</div>
+                <div>
+                  <h4 data-i18n="tech.3.title">Multi-Language i18n Engine</h4>
+                  <p data-i18n="tech.3.desc">O'zbek, Ingliz va Rus tillari o'rtasida bir zumda va silliq almashish imkoniyati.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Interactive Orbit sphere representation -->
+            <div class="tech-visual-orbit tilt3d">
+              <div class="orbit-center">
+                <strong>JOHA</strong>
+                <span>CORE</span>
+              </div>
+              <div class="orbit-ring ring-a"><span class="orbit-tag">JS ES2026</span></div>
+              <div class="orbit-ring ring-b"><span class="orbit-tag">WEBGL</span></div>
+              <div class="orbit-ring ring-c"><span class="orbit-tag">AUDIO SYNTH</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCENE 05: PRICING -->
+      <section class="scene" id="pricing" data-index="4">
+        <div class="scene-container">
+          <div class="section-header center">
+            <span class="sec-badge" data-i18n="pricing.badge">05 / NARXLAR</span>
+            <h2 class="sec-heading" data-i18n-html="pricing.title">Qulay va <span class="text-gradient">Shaffof Tariflar</span></h2>
+            <p class="sec-sub" data-i18n="pricing.sub">Sizning loyihangiz miqyosiga mos keladigan eng ma'qul rejani tanlang.</p>
+          </div>
+
+          <div class="pricing-cards">
+            <!-- STARTER -->
+            <div class="price-box tilt3d">
+              <div class="price-header">
+                <span class="price-tag" data-i18n="pr.starter.tag">START</span>
+                <h3 data-i18n="pr.starter.title">Boshlang'ich</h3>
+                <div class="price-val">
+                  <span class="currency">$</span><span class="amount">199</span><span class="period" data-i18n="pr.per">/ bir marta</span>
+                </div>
+              </div>
+              <ul class="price-list">
+                <li data-i18n="pr.s.1">✓ Prime Responsive Dizayn</li>
+                <li data-i18n="pr.s.2">✓ 3-5 ta Interaktiv Sahifa</li>
+                <li data-i18n="pr.s.3">✓ WebAudio Ovoz Effektlari</li>
+                <li data-i18n="pr.s.4">✓ Ko'p tillik (UZ / EN)</li>
+                <li data-i18n="pr.s.5">✓ SEO Boshlang'ich Sozlama</li>
+              </ul>
+              <button class="btn btn-glass btn-full magnet" data-go="contact">
+                <span data-i18n="pr.cta">Buyurtma berish</span>
+              </button>
+            </div>
+
+            <!-- PRO (FEATURED) -->
+            <div class="price-box featured tilt3d">
+              <div class="featured-badge" data-i18n="pr.hot">TAVSIYA ETILADI</div>
+              <div class="price-header">
+                <span class="price-tag hot" data-i18n="pr.pro.tag">PRO 3D</span>
+                <h3 data-i18n="pr.pro.title">Professional 3D</h3>
+                <div class="price-val">
+                  <span class="currency">$</span><span class="amount">499</span><span class="period" data-i18n="pr.per">/ bir marta</span>
+                </div>
+              </div>
+              <ul class="price-list">
+                <li data-i18n="pr.p.1">✓ Cheksiz 3D Vizual & Animatsiyalar</li>
+                <li data-i18n="pr.p.2">✓ Full Multi-Language (UZ/EN/RU)</li>
+                <li data-i18n="pr.p.3">✓ AI Engine Integratsiyasi</li>
+                <li data-i18n="pr.p.4">✓ Sound SFX + Custom Soundtrack</li>
+                <li data-i18n="pr.p.5">✓ Ustuvor 24/7 Qo'llab-quvvatlash</li>
+              </ul>
+              <button class="btn btn-primary btn-full magnet" data-go="contact">
+                <span data-i18n="pr.cta">Buyurtma berish</span>
+              </button>
+            </div>
+
+            <!-- ENTERPRISE -->
+            <div class="price-box tilt3d">
+              <div class="price-header">
+                <span class="price-tag" data-i18n="pr.ent.tag">ENTERPRISE</span>
+                <h3 data-i18n="pr.ent.title">Individual</h3>
+                <div class="price-val">
+                  <span class="amount" data-i18n="pr.ent.val">Kelishuv</span>
+                </div>
+              </div>
+              <ul class="price-list">
+                <li data-i18n="pr.e.1">✓ Murakkab Ekosistema & Web3</li>
+                <li data-i18n="pr.e.2">✓ Maxsus AI Modellar Integratsiyasi</li>
+                <li data-i18n="pr.e.3">✓ Yopiq Server & Custom API</li>
+                <li data-i18n="pr.e.4">✓ Shaxsiy Menejer & Texnik Jamoa</li>
+              </ul>
+              <button class="btn btn-glass btn-full magnet" data-go="contact">
+                <span data-i18n="pr.ent.cta">Bog'lanish</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCENE 06: CONTACT -->
+      <section class="scene" id="contact" data-index="5">
+        <div class="scene-container">
+          <div class="contact-wrapper">
+            <div class="contact-info">
+              <span class="sec-badge" data-i18n="contact.badge">06 / ALOQA</span>
+              <h2 class="sec-heading" data-i18n-html="contact.title">G'oyangizni <span class="text-gradient">Muhokama Qilamiz</span></h2>
+              <p class="sec-sub" data-i18n="contact.sub">Savollaringiz bormi yoki yangi loyiha boshlamoqchimisiz? Biz bilan ijtimoiy tarmoqlar yoki forma orqali bog'laning.</p>
+
+              <!-- Social Links Cards -->
+              <div class="social-cards-grid">
+                <a class="social-tile magnet" href="https://t.me/Artishok_M" target="_blank" rel="noopener" data-brand="telegram">
+                  <div class="st-icon tg">
+                    <svg viewBox="0 0 24 24" width="24" height="24" fill="none"><path d="M21.8 4.6L2.7 11.9c-1.3.5-1.3 1.3-.2 1.6l4.9 1.5 1.9 5.8c.2.6.1.9.9.9.6 0 .9-.3 1.2-.6l2.4-2.3 4.9 3.6c.9.5 1.6.2 1.8-.8l3.2-15.1c.3-1.3-.5-1.9-1.9-1.5z" fill="currentColor"/></svg>
+                  </div>
+                  <div>
+                    <strong>Telegram</strong>
+                    <small>@Artishok_M</small>
+                  </div>
+                  <span class="st-arrow">↗</span>
+                </a>
+
+                <a class="social-tile magnet" href="https://instagram.com/artishok_mc_" target="_blank" rel="noopener" data-brand="instagram">
+                  <div class="st-icon ig">
+                    <svg viewBox="0 0 24 24" width="24" height="24" fill="none"><rect x="3" y="3" width="18" height="18" rx="5.5" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.2" stroke="currentColor" stroke-width="1.8"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></svg>
+                  </div>
+                  <div>
+                    <strong>Instagram</strong>
+                    <small>@artishok_mc_</small>
+                  </div>
+                  <span class="st-arrow">↗</span>
+                </a>
+
+                <a class="social-tile magnet" href="https://youtube.com/@Artishok_MC" target="_blank" rel="noopener" data-brand="youtube">
+                  <div class="st-icon yt">
+                    <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M23.5 6.2a3 3 0 00-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5a3 3 0 00-2.1 2.1A31 31 0 000 12a31 31 0 00.5 5.8 3 3 0 002.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 002.1-2.1A31 31 0 0024 12a31 31 0 00-.5-5.8zM9.6 15.5v-7l6.3 3.5-6.3 3.5z"/></svg>
+                  </div>
+                  <div>
+                    <strong>YouTube</strong>
+                    <small>@Artishok_MC</small>
+                  </div>
+                  <span class="st-arrow">↗</span>
+                </a>
+
+                <a class="social-tile magnet" href="tel:+998919480243" data-brand="phone">
+                  <div class="st-icon ph">
+                    <svg viewBox="0 0 24 24" width="24" height="24" fill="none"><path d="M22 16.9v3a2 2 0 01-2.18 2 19.8 19.8 0 01-8.63-3.07A19.5 19.5 0 013.17 10.8 19.8 19.8 0 01.11 2.14 2 2 0 012.1.04h3a2 2 0 012 1.72c.13 1 .37 1.98.72 2.92a2 2 0 01-.45 2.11L6.1 8.09a16 16 0 006.82 6.82l1.27-1.27a2 2 0 012.11-.45c.94.35 1.92.59 2.92.72a2 2 0 011.72 2.01z" stroke="currentColor" stroke-width="1.7"/></svg>
+                  </div>
+                  <div>
+                    <strong data-i18n="contact.phone">Telefon</strong>
+                    <small>+998 91 948 02 43</small>
+                  </div>
+                  <span class="st-arrow">↗</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="contact-form-box tilt3d">
+              <form class="joha-form" id="johaForm" novalidate>
+                <div class="form-title-row">
+                  <h3 data-i18n="form.title">Xabar Qoldirish</h3>
+                  <span class="form-badge">JOHA AI</span>
+                </div>
+
+                <div class="field-group">
+                  <label for="inputName" data-i18n="form.name">Ismingiz</label>
+                  <input type="text" id="inputName" name="name" required placeholder="Masalan: Javohir">
+                </div>
+
+                <div class="field-group">
+                  <label for="inputContact" data-i18n="form.contact">Bog'lanish (Telegram / Phone)</label>
+                  <input type="text" id="inputContact" name="contact" required placeholder="@username yoki +998 90...">
+                </div>
+
+                <div class="field-group">
+                  <label for="inputMessage" data-i18n="form.msg">Loyiha haqida batafsil</label>
+                  <textarea id="inputMessage" name="message" rows="4" placeholder="Veb-sayt, AI integratsiyasi, narxi va h.k..."></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-full magnet">
+                  <span data-i18n="form.submit">Yuborish</span>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+                <p class="form-status" id="formStatus"></p>
+              </form>
+            </div>
+          </div>
+
+          <footer class="footer">
+            <div class="footer-brand">
+              <strong>JOHA STUDIO</strong>
+              <span>© 2026 Barcha huquqlar himoyalangan.</span>
+            </div>
+            <div class="footer-motto" data-i18n="footer.motto">Prime Visuals & Next-Gen Architecture</div>
+          </footer>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- MODAL FOR PORTFOLIO PREVIEW -->
+  <div class="modal" id="pfModal" aria-hidden="true">
+    <div class="modal-backdrop" id="modalBackdrop"></div>
+    <div class="modal-dialog">
+      <button class="modal-close-btn" id="modalClose">✕</button>
+      <div class="modal-body" id="modalBody">
+        <!-- Content inserted dynamically by JS -->
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/oltinchi.js"></script>
+</body>
+</html>

@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="NOVA PULSE ? reklama, marketing va sotuv uchun premium landing. Aniq narx: $200. Biznesni ko'rinadigan va sotadigan brendga aylantiramiz.">
+  <title>NOVA PULSE ? Reklama & Marketing Studio | $200</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/ikkinchi.css">
+  <link rel="stylesheet" href="../css/ikkinchi-fx.css">
+</head>
+<body>
+  <!-- background FX -->
+  <canvas id="bgFx" class="bg-fx" aria-hidden="true"></canvas>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-vignette" aria-hidden="true"></div>
+
+  <!-- header -->
+  <header class="hdr">
+    <a class="logo" href="#hero" data-go="0">
+      <span class="logo-orb" aria-hidden="true"><span class="logo-orb-core"></span></span>
+      <span class="logo-text">NOVA<em>PULSE</em></span>
+    </a>
+    <nav class="hdr-nav" aria-label="Asosiy">
+      <button class="nav-link" data-go="1">Xizmatlar</button>
+      <button class="nav-link" data-go="2">Natija</button>
+      <button class="nav-link" data-go="3">Narx</button>
+      <button class="nav-link" data-go="4">Aloqa</button>
+    </nav>
+    <div class="hdr-actions">
+      <div class="price-tag" aria-label="Narx 200 dollar">
+        <span class="price-tag-dot"></span>
+        <span class="price-tag-txt">Aniq narx</span>
+        <b>$200</b>
+      </div>
+      <button class="nbtn nbtn-ghost nbtn-icon" id="soundBtn" aria-pressed="true" aria-label="Ovoz">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true"><path d="M4 9v6h3l4 4V5L7 9H4z" stroke="currentColor" stroke-width="1.6"/><path class="snd-wave" d="M16 9a4 4 0 010 6M19 6a8 8 0 010 12" stroke="currentColor" stroke-width="1.6"/></svg>
+      </button>
+      <button class="nbtn nbtn-solid" data-go="4"><span>Buyurtma</span><i aria-hidden="true">?</i></button>
+    </div>
+    <button class="burger" id="burger" aria-label="Menyu" aria-expanded="false"><span></span><span></span></button>
+  </header>
+
+  <!-- mobile menu -->
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <div class="mobile-menu-inner">
+      <button class="mm-link" data-go="0"><span class="mm-num">00</span><span class="mm-txt">Kirish</span></button>
+      <button class="mm-link" data-go="1"><span class="mm-num">01</span><span class="mm-txt">Xizmatlar</span></button>
+      <button class="mm-link" data-go="2"><span class="mm-num">02</span><span class="mm-txt">Natija</span></button>
+      <button class="mm-link" data-go="3"><span class="mm-num">03</span><span class="mm-txt">Narx</span></button>
+      <button class="mm-link" data-go="4"><span class="mm-num">04</span><span class="mm-txt">Aloqa</span></button>
+    </div>
+  </div>
+
+  <!-- right rail progress -->
+  <aside class="rail" aria-label="Bo'limlar">
+    <div class="rail-track"><div class="rail-fill" id="railFill"></div></div>
+    <div class="rail-dots">
+      <button class="rail-dot active" data-go="0"><span class="rd-num">00</span><span class="rd-label">Kirish</span></button>
+      <button class="rail-dot" data-go="1"><span class="rd-num">01</span><span class="rd-label">Xizmat</span></button>
+      <button class="rail-dot" data-go="2"><span class="rd-num">02</span><span class="rd-label">Natija</span></button>
+      <button class="rail-dot" data-go="3"><span class="rd-num">03</span><span class="rd-label">Narx</span></button>
+      <button class="rail-dot" data-go="4"><span class="rd-num">04</span><span class="rd-label">Aloqa</span></button>
+    </div>
+  </aside>
+
+  <!-- viewport: 3D rotating panels -->
+  <main class="viewport" id="viewport">
+    <div class="world" id="world">
+
+      <!-- PANEL 0: HERO -->
+      <section class="panel is-active" data-index="0" id="hero">
+        <div class="panel-inner">
+          <div class="hero-grid">
+            <div class="hero-copy">
+              <p class="kicker"><span class="kicker-dot"></span><span>Reklama ? Marketing ? Biznes o'sishi</span></p>
+              <h1 class="hero-h1">
+                <span class="h1-line">BIZNESINGIZNI</span>
+                <span class="h1-line h1-stroke">KO'RINADIGAN</span>
+                <span class="h1-line h1-fill">BRENDGA<span class="h1-spark">?</span>AYLANTIRAMIZ</span>
+              </h1>
+              <p class="hero-p">Oddiy reklama emas ? mijozni to'xtatadigan, ishonch beradigan va sotuvga olib keladigan premium marketing tizimi. Har bir detal pulingiz uchun ishlaydi.</p>
+              <div class="hero-cta">
+                <button class="nbtn nbtn-solid nbtn-lg" data-go="3"><span>$200 premium paket</span><i aria-hidden="true">?</i></button>
+                <button class="nbtn nbtn-ghost nbtn-lg" data-go="2"><span>Natijani ko'rish</span></button>
+              </div>
+              <div class="trust-row">
+                <div class="trust-item"><span class="trust-ic">?</span><span>Aniq narx ? yashirin to'lov yo'q</span></div>
+                <div class="trust-item"><span class="trust-ic">?</span><span>Reklamaga tayyor natija</span></div>
+              </div>
+            </div>
+            <div class="hero-visual">
+              <div class="portal">
+                <div class="portal-ring pr-a"></div>
+                <div class="portal-ring pr-b"></div>
+                <div class="portal-ring pr-c"></div>
+                <div class="portal-core">
+                  <div class="core-glass">
+                    <span class="core-label">NOVA PULSE</span>
+                    <strong class="core-price">$200</strong>
+                    <span class="core-sub">premium marketing</span>
+                    <div class="core-bar"><span class="core-bar-fill"></span></div>
+                  </div>
+                </div>
+                <div class="float-chip fc-a"><span class="fc-top">KONVERSIYA</span><strong>+180%</strong></div>
+                <div class="float-chip fc-b"><span class="fc-top">BREND</span><strong>QIMMAT</strong></div>
+                <div class="float-chip fc-c"><span class="fc-top">REKLAMA</span><strong>READY</strong></div>
+              </div>
+            </div>
+          </div>
+          <div class="scroll-cue" aria-hidden="true">
+            <span class="scroll-cue-line"></span>
+            <span class="scroll-cue-txt">aylantiring</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- PANEL 1: SERVICES -->
+      <section class="panel" data-index="1" id="services">
+        <div class="panel-inner">
+          <div class="sec-head">
+            <p class="kicker"><span class="kicker-dot"></span><span>01 / Xizmatlar</span></p>
+            <h2 class="sec-title">Reklama ishlashi uchun <span class="grad">hammasi bitta joyda.</span></h2>
+            <p class="sec-lead">Biz faqat "chiroyli" qilmaymiz. Biz mijozni jalb qiladigan, ishonch beradigan va harakatga undaydigan marketing sahifa quramiz.</p>
+          </div>
+          <div class="svc-grid">
+            <article class="glass-card tilt">
+              <div class="gc-top">
+                <span class="gc-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M4 7h16M4 12h10M4 17h7" stroke="currentColor" stroke-width="1.5"/></svg></span>
+                <span class="gc-num">01</span>
+              </div>
+              <h3>Sotuvchi landing</h3>
+              <p>Taklifingizni 5 soniyada tushuntiradigan, ishonch beradigan va "buyurtma berish"ga olib boradigan struktura.</p>
+              <div class="gc-tags"><span>Konversiya</span><span>CTA</span><span>Sotuv</span></div>
+            </article>
+            <article class="glass-card tilt">
+              <div class="gc-top">
+                <span class="gc-icon"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="7" stroke="currentColor" stroke-width="1.5"/><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="1.5"/></svg></span>
+                <span class="gc-num">02</span>
+              </div>
+              <h3>Premium brend qiyofasi</h3>
+              <p>Rang, shrift, vizual ritm va ohang ? biznesingizni bozorda "arzon" emas, "qimmat va ishonchli" qilib ko'rsatadi.</p>
+              <div class="gc-tags"><span>Brending</span><span>Identitet</span><span>Premium</span></div>
+            </article>
+            <article class="glass-card tilt">
+              <div class="gc-top">
+                <span class="gc-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M4 16l5-6 4 4 7-9" stroke="currentColor" stroke-width="1.5"/><path d="M14 5h6v6" stroke="currentColor" stroke-width="1.5"/></svg></span>
+                <span class="gc-num">03</span>
+              </div>
+              <h3>Reklamaga tayyor sahifa</h3>
+              <p>Instagram, Telegram, Google reklama trafikini yo'qotmaydigan tezkor va aniq landing. Har bir klik ? imkoniyat.</p>
+              <div class="gc-tags"><span>Reklama</span><span>Traffic</span><span>Lead</span></div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- PANEL 2: RESULTS -->
+      <section class="panel" data-index="2" id="results">
+        <div class="panel-inner">
+          <div class="results-grid">
+            <div class="results-copy">
+              <p class="kicker"><span class="kicker-dot"></span><span>02 / Natija</span></p>
+              <h2 class="sec-title">Dizayn emas. <span class="grad">O'sish tizimi.</span></h2>
+              <p class="sec-lead">Premium ko'rinish mijoz ongida ishonch yaratadi. Ishonch esa ? sotuvni tezlashtiradi. Biz aynan shu formulada ishlaymiz.</p>
+              <div class="metric-stack">
+                <div class="ms-item">
+                  <div class="ms-bar"><span class="ms-fill" style="--w:92%"></span></div>
+                  <div class="ms-meta"><span>Brend ishonchi</span><strong>+92%</strong></div>
+                </div>
+                <div class="ms-item">
+                  <div class="ms-bar"><span class="ms-fill" style="--w:78%"></span></div>
+                  <div class="ms-meta"><span>Reklama samarasi (CTR)</span><strong>+78%</strong></div>
+                </div>
+                <div class="ms-item">
+                  <div class="ms-bar"><span class="ms-fill" style="--w:85%"></span></div>
+                  <div class="ms-meta"><span>Mijoz murojaati</span><strong>+85%</strong></div>
+                </div>
+              </div>
+            </div>
+            <div class="results-visual">
+              <div class="neo-frame tilt">
+                <div class="neo-frame-top">
+                  <span class="nf-dots"><i></i><i></i><i></i></span>
+                  <span class="nf-title">campaign.novapulse</span>
+                  <span class="nf-badge">LIVE</span>
+                </div>
+                <div class="neo-frame-body">
+                  <div class="nf-hero-line">
+                    <span class="nf-k">Sizning reklamangiz</span>
+                    <span class="nf-v">endi premium ko'rinadi</span>
+                  </div>
+                  <div class="nf-stats">
+                    <div class="nf-stat"><span class="nf-stat-k">Lead</span><strong class="count" data-target="210" data-suf="%">0%</strong></div>
+                    <div class="nf-stat"><span class="nf-stat-k">CTR</span><strong class="count" data-target="4.2" data-suf="%" data-dec="1">0%</strong></div>
+                    <div class="nf-stat"><span class="nf-stat-k">ROAS</span><strong class="count" data-target="3.6" data-suf="x" data-dec="1">0x</strong></div>
+                  </div>
+                  <div class="nf-graph">
+                    <svg viewBox="0 0 360 120" preserveAspectRatio="none">
+                      <defs>
+                        <linearGradient id="ng" x1="0" x2="1"><stop offset="0%" stop-color="#7C5CFF"/><stop offset="100%" stop-color="#35F2C6"/></linearGradient>
+                        <linearGradient id="ng2" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#35F2C6" stop-opacity=".35"/><stop offset="100%" stop-color="#35F2C6" stop-opacity="0"/></linearGradient>
+                      </defs>
+                      <path d="M0,100 C40,95 60,80 100,72 C150,60 170,65 210,40 C250,18 290,28 360,10" fill="none" stroke="url(#ng)" stroke-width="2.5"/>
+                      <path d="M0,100 C40,95 60,80 100,72 C150,60 170,65 210,40 C250,18 290,28 360,10 L360,120 L0,120 Z" fill="url(#ng2)"/>
+                    </svg>
+                  </div>
+                </div>
+                <div class="neo-float">$200 = Premium</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PANEL 3: PRICING / OFFER -->
+      <section class="panel" data-index="3" id="pricing">
+        <div class="panel-inner">
+          <div class="pricing-grid">
+            <div class="pricing-copy">
+              <p class="kicker"><span class="kicker-dot"></span><span>03 / Narx</span></p>
+              <h2 class="sec-title">Bitta narx. <span class="grad">To'liq premium.</span></h2>
+              <p class="sec-lead">Hech qanday yashirin to'lov, chalkash paket yoki "keyin qo'shamiz" degan gaplar yo'q. $200 ? va biznesingiz uchun tayyor marketing quroli.</p>
+              <div class="promise-list">
+                <div class="promise"><span class="promise-ic">?</span><div><strong>Aniq va shaffof</strong><p>Narx oldindan ma'lum. Kutilmagan xarajat yo'q.</p></div></div>
+                <div class="promise"><span class="promise-ic">?</span><div><strong>Biznesga yo'naltirilgan</strong><p>Har bir blok mijoz olib kelish uchun quriladi.</p></div></div>
+                <div class="promise"><span class="promise-ic">?</span><div><strong>Premium ko'rinish</strong><p>Brendingiz "qimmat" va ishonchli darajaga chiqadi.</p></div></div>
+              </div>
+            </div>
+            <div class="pricing-card-wrap">
+              <div class="offer-card tilt" id="offerCard">
+                <div class="offer-glow" aria-hidden="true"></div>
+                <div class="offer-head">
+                  <span class="offer-badge">PREMIUM</span>
+                  <span class="offer-type">Marketing Landing</span>
+                </div>
+                <div class="offer-price">
+                  <span class="op-currency">$</span>
+                  <span class="op-amount">200</span>
+                  <span class="op-tail">/ loyiha</span>
+                </div>
+                <p class="offer-sub">Reklama, marketing va biznes uchun sotuvchi premium sahifa.</p>
+                <div class="offer-line"></div>
+                <ul class="offer-list">
+                  <li><span class="ol-ic">?</span><span>Sotuvga yo'naltirilgan landing struktura</span></li>
+                  <li><span class="ol-ic">?</span><span>Premium brend ranglari va shriftlar</span></li>
+                  <li><span class="ol-ic">?</span><span>3D/neon effektlar va jonli animatsiyalar</span></li>
+                  <li><span class="ol-ic">?</span><span>Mobil va desktop to'liq moslashuv</span></li>
+                  <li><span class="ol-ic">?</span><span>Reklama va Telegramga tayyor CTA</span></li>
+                  <li><span class="ol-ic">?</span><span>Tezkor aloqa va silliq topshirish</span></li>
+                </ul>
+                <button class="nbtn nbtn-solid nbtn-full" data-go="4"><span>Hoziroq buyurtma berish</span><i aria-hidden="true">?</i></button>
+                <p class="offer-note">100% shaffof kelishuv. Natija ? premium.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PANEL 4: CONTACT / CTA -->
+      <section class="panel" data-index="4" id="contact">
+        <div class="panel-inner">
+          <div class="contact-grid">
+            <div class="contact-copy">
+              <p class="kicker"><span class="kicker-dot"></span><span>04 / Aloqa</span></p>
+              <h2 class="sec-title">Keyingi mijozingiz <span class="grad">shu yerdan boshlanadi.</span></h2>
+              <p class="sec-lead">Loyihangizni qisqacha yozing. Biz sizga premium ko'rinish, kuchli taklif va sotuvga ishlaydigan sahifa beramiz.</p>
+              <div class="contact-meta">
+                <div class="cmeta"><span class="cmeta-k">Narx</span><strong>$200</strong></div>
+                <div class="cmeta"><span class="cmeta-k">Yo'nalish</span><strong>Marketing / Reklama</strong></div>
+                <div class="cmeta"><span class="cmeta-k">Natija</span><strong>Premium landing</strong></div>
+              </div>
+              <a class="tg-link" href="https://t.me/username" target="_blank" rel="noopener">
+                <span class="tg-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none"><path d="M21 5L3 12l7 2 2 7 9-16z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span>
+                <span class="tg-txt"><strong>Telegram orqali yozish</strong><small>@username ni o'zingiznikiga almashtiring</small></span>
+                <span class="tg-arr" aria-hidden="true">?</span>
+              </a>
+            </div>
+            <div class="contact-form-wrap">
+              <form class="cform" id="orderForm" novalidate>
+                <div class="cform-head">
+                  <h3>Loyiha so'rovi</h3>
+                  <span class="cform-badge">$200</span>
+                </div>
+                <label class="cf">
+                  <span>Ism</span>
+                  <input type="text" name="name" placeholder="Ismingiz" required>
+                </label>
+                <label class="cf">
+                  <span>Biznes / loyiha</span>
+                  <input type="text" name="business" placeholder="Masalan: xizmat, kurs, do'kon...">
+                </label>
+                <label class="cf">
+                  <span>Maqsad</span>
+                  <select name="goal">
+                    <option value="Ko'proq mijoz (lead)">Ko'proq mijoz (lead)</option>
+                    <option value="Sotuvni oshirish">Sotuvni oshirish</option>
+                    <option value="Brend imiji">Brend imijini kuchaytirish</option>
+                    <option value="Reklama landing">Reklama uchun landing</option>
+                  </select>
+                </label>
+                <label class="cf">
+                  <span>Xabar</span>
+                  <textarea name="message" rows="4" placeholder="Qisqacha maqsadingiz..."></textarea>
+                </label>
+                <button type="submit" class="nbtn nbtn-solid nbtn-full"><span>Telegramga tayyor xabar yuborish</span><i aria-hidden="true">?</i></button>
+                <p class="cform-note" id="formNote">Tugma bosilganda Telegram xabar oynasi ochiladi.</p>
+              </form>
+            </div>
+          </div>
+          <footer class="pfoot">
+            <span>? 2026 NOVA PULSE</span>
+            <span class="pfoot-mid">Premium marketing landing ? $200</span>
+            <button class="nbtn nbtn-ghost nbtn-sm" data-go="0"><span>Yuqoriga</span><i aria-hidden="true">?</i></button>
+          </footer>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <script src="../js/ikkinchi.js?v=2"></script>
+  <script src="../js/ikkinchi-fx.js"></script>
+</body>
+</html>

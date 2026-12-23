@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="neon-void">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ARTISHOK — Shaxsiy Ijodiy va Raqamli Platforma</title>
+  <!-- Artistic & Readable Multi-Font Stack -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=JetBrains+Mono:wght@400;600;800&family=Orbitron:wght@600;800;900&family=Outfit:wght@300;400;600;700;800&family=Playfair+Display:ital,wght@0,700;1,700&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <!-- Ambient Neon Glass Mesh Background -->
+  <div class="ambient-canvas" aria-hidden="true">
+    <div class="orb orb-blue"></div>
+    <div class="orb orb-pink"></div>
+    <div class="orb orb-yellow"></div>
+    <div class="orb orb-green"></div>
+    <div class="orb orb-red"></div>
+  </div>
+
+  <!-- =========================================================
+       1. ENTRY SCREEN: THEME CHOOSER + AUTH + PROFILE SETUP
+  ========================================================== -->
+  <section id="entry-screen" class="entry-overlay">
+    <div class="entry-shell glass-panel">
+      <!-- Top Bar: Language Quick Switch + Skip/Continue -->
+      <div class="entry-topbar">
+        <div class="lang-pills" role="group" aria-label="Tilni tanlash">
+          <button class="pill-btn active" data-lang="uz">O'zbek</button>
+          <button class="pill-btn" data-lang="en">English</button>
+          <button class="pill-btn" data-lang="ru">Русский</button>
+        </div>
+        <span class="entry-badge">ARTISHOK OS v2.6</span>
+      </div>
+
+      <!-- STEP A: CLASSIC B&W THEME SELECTOR + "KO'PROQ" (12 THEMES) -->
+      <div id="step-theme" class="entry-step active">
+        <div class="step-header">
+          <h1 class="art-title">
+            <span class="font-orbitron">ARTISH</span><span class="glyph-crescent" title="Oy ramzi">O</span><span class="font-orbitron">K</span>
+          </h1>
+          <p class="subtitle">
+            O'zingizga mos <span class="brush-yellow">shaxsiy dizaynni</span> tanlang (faqat sizning qurilmangizda saqlanadi).
+          </p>
+        </div>
+
+        <!-- Classic Black & White Default Pair -->
+        <div class="bw-spotlight">
+          <button class="theme-card classic-bw selected" data-theme-id="classic-noir">
+            <div class="swatch bw-dark"></div>
+            <div class="theme-meta">
+              <strong>1. Klassik Qora (Noir)</strong>
+              <small>Chuqur qora va sof oq chiziqlar</small>
+            </div>
+          </button>
+          <button class="theme-card classic-bw" data-theme-id="classic-ivory">
+            <div class="swatch bw-light"></div>
+            <div class="theme-meta">
+              <strong>2. Klassik Oq (Ivory)</strong>
+              <small>Yorug' minimalist kontrast</small>
+            </div>
+          </button>
+        </div>
+
+        <div class="center-row">
+          <button id="btn-more-themes" class="btn-neon btn-yellow rand-anim">
+            Ko'proq (12+ Dizaynlar) ✨
+          </button>
+        </div>
+
+        <!-- Expandable 12 Themes Drawer (5-Card Spotlight + Grid) -->
+        <div id="more-themes-drawer" class="themes-drawer hidden">
+          <p class="drawer-label">5 ta asosiy vitrina va qo'shimcha neon uslublar:</p>
+          <div id="themes-grid" class="themes-grid"></div>
+        </div>
+
+        <div class="step-footer">
+          <button id="btn-to-auth" class="btn-neon btn-blue rand-anim">
+            Keyingi bosqich: Kirish →
+          </button>
+        </div>
+      </div>
+
+      <!-- STEP B: GMAIL + PASSWORD & SOCIAL LOGINS -->
+      <div id="step-auth" class="entry-step">
+        <div class="step-header">
+          <h2 class="font-playfair">Hisobga <span class="brush-yellow">kirish</span></h2>
+          <p class="subtitle">Istalgan Gmail va o'zingiz o'ylab topgan parol bilan kiring yoki ijtimoiy tarmoqlarni tanlang.</p>
+        </div>
+
+        <form id="auth-form" class="glass-form">
+          <div class="input-group">
+            <label for="auth-gmail">Gmail manzilingiz</label>
+            <input id="auth-gmail" type="email" required placeholder="masalan: foydalanuvchi@gmail.com" />
+          </div>
+          <div class="input-group">
+            <label for="auth-pass">Parol (istalgan xavfsiz belgi)</label>
+            <input id="auth-pass" type="password" required placeholder="••••••••" />
+          </div>
+          <button type="submit" class="btn-neon btn-green rand-anim full-w">
+            Gmail orqali davom etish
+          </button>
+        </form>
+
+        <div class="divider-text"><span>yoki tezkor tarmoqlar orqali</span></div>
+
+        <div class="social-login-grid">
+          <button class="social-auth-btn rand-anim" data-provider="YouTube">▶ YouTube</button>
+          <button class="social-auth-btn rand-anim" data-provider="TikTok">♪ TikTok</button>
+          <button class="social-auth-btn rand-anim" data-provider="Facebook">f Facebook</button>
+          <button class="social-auth-btn rand-anim" data-provider="Instagram">◈ Instagram</button>
+          <button class="social-auth-btn rand-anim" data-provider="Twitter/X">𝕏 Twitter / X</button>
+          <button class="social-auth-btn rand-anim" data-provider="Telegram">✈ Telegram</button>
+          <button class="social-auth-btn rand-anim" data-provider="GitHub">⌘ GitHub</button>
+        </div>
+
+        <div class="step-footer split">
+          <button id="btn-back-theme" class="btn-ghost rand-anim">← Dizaynga qaytish</button>
+        </div>
+      </div>
+
+      <!-- STEP C: PERMANENT NAME ("ISM") + UNIQUE @USERNAME ("NIKNEYMA") + AVATAR -->
+      <div id="step-profile-setup" class="entry-step">
+        <div class="step-header">
+          <h2 class="font-cinzel">Profilni <span class="brush-yellow">sozlash</span></h2>
+          <p class="subtitle">Ism bir marta o'rnatiladi. Nikneyma noyob (@username) bo'lishi shart.</p>
+        </div>
+
+        <form id="profile-setup-form" class="glass-form">
+          <div class="avatar-upload-box">
+            <div id="setup-avatar-preview" class="avatar-circle">A</div>
+            <label class="btn-neon btn-pink rand-anim file-label">
+              Rasm yuklash (ixtiyoriy)
+              <input id="setup-avatar-input" type="file" accept="image/*" hidden />
+            </label>
+          </div>
+
+          <div class="input-group">
+            <label for="setup-name">Ismingiz (doimiy saqlanadi)</label>
+            <input id="setup-name" type="text" required placeholder="Masalan: Jasurbek" />
+          </div>
+
+          <div class="input-group">
+            <label for="setup-username">Nikneyma (@username — takrorlanmas)</label>
+            <input id="setup-username" type="text" required placeholder="masalan: jasur_pro" />
+            <small id="username-status" class="hint-text">Rasm qo'yilmasa, nikneymaning bosh harfi ko'rinadi.</small>
+          </div>
+
+          <button type="submit" class="btn-neon btn-yellow rand-anim full-w">
+            Platformaga kirish 🚀
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       ADMIN INJECTED TOP ZONE (ABOVE HEADER)
+  ========================================================== -->
+  <div id="admin-zone-above-header" class="admin-dynamic-zone"></div>
+
+  <!-- =========================================================
+       2. PERSISTENT FLOATING GLASS HEADER + "SHOK" LIGHTNING
+  ========================================================== -->
+  <header id="main-header" class="floating-header glass-panel">
+    <div class="header-inner">
+      <!-- Brand + SHOK 5s/10s Lightning Morph Badge -->
+      <div class="brand-cluster">
+        <a href="#sec-home" class="brand-logo" data-nav="sec-home">
+          <span class="font-orbitron">ARTISHOK</span><span class="glyph-crescent">O</span><span class="font-orbitron">K</span>
+        </a>
+
+        <div id="shok-badge" class="shok-pill shok-style-0" title="Har 5 soniyada chaqnaydi, har 10 soniyada uslub o'zgaradi">
+          <span class="shok-word">SHO</span><span class="shok-k-lightning" aria-label="K">K<svg class="bolt-svg" viewBox="0 0 24 36"><path d="M14 1L2 20h9l-2 15 13-19h-9z"/></svg></span>
+        </div>
+      </div>
+
+      <!-- 8 Core Navigation Items -->
+      <nav class="main-nav" aria-label="Asosiy bo'limlar">
+        <button class="nav-link active rand-anim" data-target="sec-home">Bosh sahifa</button>
+        <button class="nav-link rand-anim" data-target="sec-personal-ad">Shaxsiy reklama</button>
+        <button class="nav-link rand-anim" data-target="sec-services">Xizmatlar (Buyurtma berish)</button>
+        <button class="nav-link rand-anim" data-target="sec-videos">Videos</button>
+        <button class="nav-link rand-anim" data-target="sec-games">O'yinlar</button>
+        <button class="nav-link rand-anim" data-target="sec-ads">Reklama</button>
+        <button class="nav-link rand-anim" data-target="sec-about">Sayt haqida</button>
+        <button class="nav-link rand-anim" data-target="sec-contact">Bizga murojaat</button>
+      </nav>
+
+      <!-- Settings + Quick Theme Trigger -->
+      <div class="header-actions">
+        <button id="btn-open-settings" class="icon-pill rand-anim" title="Sozlamalar">⚙ Sozlamalar</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       ADMIN INJECTED BELOW HEADER ZONE
+  ========================================================== -->
+  <div id="admin-zone-below-header" class="admin-dynamic-zone"></div>
+
+  <!-- =========================================================
+       ROUND FESTIVE PINE TREE ("ARCHA") PROFILE CORNER BADGE
+  ========================================================== -->
+  <button id="archa-profile-btn" class="archa-badge" title="Profil va Gmail sozlamalari">
+    <span class="archa-tree" aria-hidden="true">🎄</span>
+    <span id="archa-avatar-mini" class="archa-mini-avatar">A</span>
+  </button>
+
+  <!-- =========================================================
+       FLUFFY PINK 3D MASCOT — "ARTISHOK AI" (DRAGGABLE)
+  ========================================================== -->
+  <div id="artishok-mascot" class="mascot-wrapper" role="button" tabindex="0" aria-label="Artishok AI yordamchi — bosing yoki sudrang">
+    <div class="mascot-aura"></div>
+    <div class="mascot-body">
+      <!-- Fluffy Fur Tufts -->
+      <div class="fur-tuft t1"></div>
+      <div class="fur-tuft t2"></div>
+      <div class="fur-tuft t3"></div>
+      <div class="fur-tuft t4"></div>
+      <div class="fur-ear left"></div>
+      <div class="fur-ear right"></div>
+      <!-- Cute Anime Face -->
+      <div class="mascot-face">
+        <div class="eye left"><span class="sparkle"></span></div>
+        <div class="eye right"><span class="sparkle"></span></div>
+        <div class="blush left"></div>
+        <div class="blush right"></div>
+        <div class="mouth">ω</div>
+      </div>
+    </div>
+    <span class="mascot-tag">Artishok AI ✨</span>
+  </div>
+
+  <!-- =========================================================
+       MAIN CONTENT FLOW (ALL 8 SECTIONS)
+  ========================================================== -->
+  <main id="app-main" class="main-container">
+    <!-- SECTION 1: BOSH SAHIFA (20 CAPABILITIES SHOWCASE) -->
+    <section id="sec-home" class="page-section glass-panel">
+      <div class="hero-banner">
+        <h1 class="hero-headline">
+          <span class="font-playfair">Bitta makonda</span>
+          <span class="brush-yellow">20 ta kuchli imkoniyat</span>
+          <span class="font-orbitron">va <span class="glyph-spark">A</span>rtishok AI</span>
+        </h1>
+        <p class="hero-sub">
+          Sun'iy intellekt bilan suhbatlashing, tillarni tezkor o'zlashtiring, tayyor promptlar oling, o'yinlar o'ynang va o'z loyihangizni buyurtma qiling.
+        </p>
+        <div class="hero-cta-row">
+          <button id="btn-launch-ai" class="btn-neon btn-pink rand-anim">🌸 Artishok AI bilan gaplashish</button>
+          <button class="btn-neon btn-blue rand-anim" data-jump="sec-services">Xizmatlarni ko'rish ↓</button>
+        </div>
+      </div>
+
+      <!-- 20 Capabilities Interactive Grid -->
+      <div class="section-head">
+        <h2>Platformadagi <span class="brush-yellow">20 ta asosiy imkoniyat</span></h2>
+      </div>
+      <div id="capabilities-grid" class="capabilities-grid"></div>
+    </section>
+
+    <!-- SECTION 2: SHAXSIY REKLAMA (8 DIRECT CHANNELS) -->
+    <section id="sec-personal-ad" class="page-section glass-panel">
+      <div class="section-head">
+        <h2>Shaxsiy <span class="brush-yellow">reklama</span> — Rasmiy kanallarim</h2>
+        <p>Istalgan tugmani bosing — tegishli kanal darhol ochiladi:</p>
+      </div>
+      <div id="personal-channels-grid" class="channels-grid"></div>
+    </section>
+
+    <!-- SECTION 3: XIZMATLAR (BUYURTMA BERISH) -->
+    <section id="sec-services" class="page-section glass-panel">
+      <div class="section-head">
+        <h2>Xizmatlar va <span class="brush-yellow">Buyurtma berish</span></h2>
+        <p>Har bir yo'nalishni oching va darhol foydalaning:</p>
+      </div>
+
+      <!-- Service Sub-Navigation Tabs -->
+      <div class="service-tabs" role="tablist">
+        <button class="srv-tab active rand-anim" data-srv="srv-prompts">100+ Promptlar</button>
+        <button class="srv-tab rand-anim" data-srv="srv-languages">1 Yillik Til Tizimi</button>
+        <button class="srv-tab rand-anim" data-srv="srv-sites">100+ Foydali Saytlar</button>
+        <button class="srv-tab rand-anim" data-srv="srv-creators">Suno & Flow Studiya</button>
+        <button class="srv-tab rand-anim" data-srv="srv-gifts">10k–50k Sovg'alar</button>
+        <button class="srv-tab rand-anim" data-srv="srv-team">Jamoaga Qo'shilish</button>
+        <button class="srv-tab rand-anim" data-srv="srv-friends">27 Do'stlarim</button>
+        <button class="srv-tab rand-anim" data-srv="srv-custom-site">Sayt Buyurtma Qilish</button>
+      </div>
+
+      <!-- 3A: 100+ Image & Video Prompts with Visual Previews & Copy -->
+      <div id="srv-prompts" class="srv-pane active">
+        <div class="pane-toolbar">
+          <input id="prompt-search" type="search" placeholder="Prompt qidirish (masalan: kiberpank, anime, video)..." />
+          <span id="prompt-count-badge" class="pill-badge">105 ta tayyor prompt</span>
+        </div>
+        <div id="prompts-list" class="prompts-grid"></div>
+      </div>
+
+      <!-- 3B: 1-Year Psychological Spaced-Repetition Language System -->
+      <div id="srv-languages" class="srv-pane">
+        <div class="lang-trainer-box">
+          <div class="trainer-top">
+            <div>
+              <h3>Psixologik xotira mustahkamlash tizimi (365 kunlik reja)</h3>
+              <p>O'zbek, Ingliz va Rus tillari: o'zlashtirish foizi va unutilgan so'zlarni avtomatik qayta tekshirish.</p>
+            </div>
+            <div class="lang-track-select">
+              <button class="pill-btn active" data-track="en">Ingliz tili</button>
+              <button class="pill-btn" data-track="ru">Rus tili</button>
+              <button class="pill-btn" data-track="uz">Sof O'zbek tili</button>
+            </div>
+          </div>
+
+          <div class="progress-meter">
+            <div class="meter-labels">
+              <span>O'zlashtirish darajasi: <strong id="lang-percent">0%</strong></span>
+              <span>Unutilgan so'zlar navbati: <strong id="forgotten-count">0</strong></span>
+            </div>
+            <div class="meter-bar"><div id="lang-meter-fill" class="meter-fill" style="width:0%"></div></div>
+          </div>
+
+          <div id="lesson-stage" class="lesson-stage"></div>
+        </div>
+      </div>
+
+      <!-- 3C: 100+ Useful Websites -->
+      <div id="srv-sites" class="srv-pane">
+        <div class="pane-toolbar">
+          <input id="site-search" type="search" placeholder="Foydali saytlarni qidirish (AI, dizayn, o'yin, dasturlash)..." />
+          <span class="pill-badge">104 ta saralangan sayt</span>
+        </div>
+        <div id="useful-sites-grid" class="sites-grid"></div>
+      </div>
+
+      <!-- 3D: Suno Music & Flow Image/Video Studio -->
+      <div id="srv-creators" class="srv-pane">
+        <div class="studio-cards">
+          <div class="studio-card glass-sub">
+            <h3>🎵 Suno AI Musiqa Studiyasi</h3>
+            <p>Matn va janr kiriting — Suno AI orqali qo'shiq yaratish sahifasiga tayyor prompt bilan o'ting.</p>
+            <input id="suno-prompt-input" type="text" placeholder="Masalan: Quvnoq o'zbekcha elektron pop qo'shiq..." />
+            <div class="btn-row">
+              <button id="btn-open-suno" class="btn-neon btn-green rand-anim">Suno AI da yaratish ↗</button>
+            </div>
+          </div>
+          <div class="studio-card glass-sub">
+            <h3>🎬 Flow Rasm va Video Studiyasi</h3>
+            <p>Sahna tavsifini yozing — Google Flow / Veo studiyasida yuqori sifatli rasm va video yarating.</p>
+            <input id="flow-prompt-input" type="text" placeholder="Masalan: Neon yoritilgan Samarqand kechasi, 4K..." />
+            <div class="btn-row">
+              <button id="btn-open-flow" class="btn-neon btn-blue rand-anim">Flow Studiyani ochish ↗</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3E: Affordable Gifts (10,000 - 50,000 So'm) -->
+      <div id="srv-gifts" class="srv-pane">
+        <div id="gifts-grid" class="cards-grid-3"></div>
+      </div>
+
+      <!-- 3F: Join Our Team -->
+      <div id="srv-team" class="srv-pane">
+        <form id="team-join-form" class="glass-form compact-form">
+          <h3>Bizning Jamoamizga Qo'shiling</h3>
+          <p>Montajchi, dizayner, dasturchi yoki g'oyachi bo'lsangiz, ariza qoldiring:</p>
+          <input id="team-fullname" type="text" required placeholder="Ism va familiyangiz" />
+          <input id="team-skill" type="text" required placeholder="Yo'nalishingiz (masalan: Video montaj, Frontend)" />
+          <input id="team-contact" type="text" required placeholder="Telegram @username yoki telefon" />
+          <button type="submit" class="btn-neon btn-yellow rand-anim">Ariza yuborish ✨</button>
+        </form>
+      </div>
+
+      <!-- 3G: 27 Friends Showcase -->
+      <div id="srv-friends" class="srv-pane">
+        <p class="hint-banner">Do'stimning <strong>ismini</strong> bosing — familiyasi hamda unga atalgan qo'shiq, rasm va video kartasi ochiladi:</p>
+        <div id="friends-grid" class="friends-grid"></div>
+        <div id="friend-detail-card" class="friend-spotlight hidden"></div>
+      </div>
+
+      <!-- 3H: Custom Website Order -->
+      <div id="srv-custom-site" class="srv-pane">
+        <form id="site-order-form" class="glass-form compact-form">
+          <h3>Sizga ham xuddi shunday sayt yaratib beraman</h3>
+          <p>Loyihangiz turini tanlang va buyurtma qoldiring:</p>
+          <select id="order-site-type">
+            <option value="Shaxsiy brend / Portfolio sayt">Shaxsiy brend / Portfolio sayt</option>
+            <option value="Onlayn do'kon / Xizmatlar platformasi">Onlayn do'kon / Xizmatlar platformasi</option>
+            <option value="AI integratsiyali interaktiv portal">AI integratsiyali interaktiv portal</option>
+          </select>
+          <textarea id="order-site-notes" rows="3" required placeholder="Saytda qanday bo'limlar va dizayn bo'lishini xohlaysiz?"></textarea>
+          <input id="order-site-contact" type="text" required placeholder="Bog'lanish uchun Telegram yoki telefon" />
+          <button type="submit" class="btn-neon btn-pink rand-anim">Buyurtmani tasdiqlash 🚀</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- SECTION 4: VIDEOS (SHORTS / REELS + UPLOAD) -->
+    <section id="sec-videos" class="page-section glass-panel">
+      <div class="section-head split-head">
+        <div>
+          <h2>Shorts & <span class="brush-yellow">Reels</span> Videolar</h2>
+          <p>Qisqa videolarni tomosha qiling yoki o'zingizning videongizni yuklang.</p>
+        </div>
+        <label class="btn-neon btn-red rand-anim file-label">
+          + Video / Shorts yuklash
+          <input id="video-upload-input" type="file" accept="video/*" hidden />
+        </label>
+      </div>
+      <div id="shorts-feed" class="shorts-grid"></div>
+    </section>
+
+    <!-- SECTION 5: O'YINLAR (EMBEDDED YANDEX GAMES) -->
+    <section id="sec-games" class="page-section glass-panel">
+      <div class="section-head split-head">
+        <div>
+          <h2>O'yinlar — <span class="brush-yellow">Ekran saytniki, o'yin Yandex Gamesniki</span></h2>
+          <p>Saytdan chiqmagan holda to'g'ridan-to'g'ri o'ynang:</p>
+        </div>
+        <div class="game-switch-pills">
+          <button class="pill-btn active" data-game-url="https://yandex.uz/games/">Yandex Games Katalog</button>
+          <button class="pill-btn" data-game-url="https://yandex.uz/games/category/arcade">Arkada</button>
+          <button class="pill-btn" data-game-url="https://yandex.uz/games/category/racing">Poygalar</button>
+        </div>
+      </div>
+      <div class="yandex-frame-shell">
+        <iframe
+          id="yandex-games-iframe"
+          src="https://yandex.uz/games/"
+          title="Yandex Games — Artishok Ichki Ekran"
+          loading="lazy"
+          allow="fullscreen; gamepad; autoplay"
+        ></iframe>
+      </div>
+    </section>
+
+    <!-- SECTION 6: REKLAMA (ADMIN MANAGED ADS) -->
+    <section id="sec-ads" class="page-section glass-panel">
+      <div class="section-head">
+        <h2>Hamkorlik va <span class="brush-yellow">Reklama</span></h2>
+        <p>Admin panel orqali joylashtirilgan rasmiy e'lonlar, rasmlar va havolalar:</p>
+      </div>
+      <div id="paid-ads-grid" class="ads-grid"></div>
+    </section>
+
+    <!-- SECTION 7: SAYT HAQIDA (REVIEWS + STAR PERCENTAGE BAR) -->
+    <section id="sec-about" class="page-section glass-panel">
+      <div class="section-head">
+        <h2>Sayt haqida va <span class="brush-yellow">Foydalanuvchi baholari</span></h2>
+        <p>Sayt haqidagi taassurotingizni yozing va yulduzcha bilan baholang:</p>
+      </div>
+
+      <!-- Review Submission Form -->
+      <form id="review-form" class="glass-form compact-form">
+        <div class="star-picker" id="star-picker" role="radiogroup" aria-label="Yulduzcha tanlash">
+          <button type="button" class="star-btn active" data-stars="1">★</button>
+          <button type="button" class="star-btn active" data-stars="2">★</button>
+          <button type="button" class="star-btn active" data-stars="3">★</button>
+          <button type="button" class="star-btn active" data-stars="4">★</button>
+          <button type="button" class="star-btn active" data-stars="5">★</button>
+          <span id="selected-star-label">5 / 5 yulduz</span>
+        </div>
+        <textarea id="review-text" rows="3" required placeholder="Saytni tavsiflash: dizayn, tezlik va imkoniyatlar haqida fikringiz..."></textarea>
+        <button type="submit" class="btn-neon btn-green rand-anim">Fikrni joylash ★</button>
+      </form>
+
+      <!-- Reviews List -->
+      <div id="reviews-list" class="reviews-list"></div>
+
+      <!-- Bottom Star Percentage Breakdown Bar -->
+      <div class="star-stats-box glass-sub">
+        <h3>Eng ko'p berilgan yulduzchalar statistikasi (%)</h3>
+        <div id="star-breakdown-bars" class="star-bars"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 8: BIZGA MUROJAAT (5 CONTACT CHANNELS + BACK BUTTON) -->
+    <section id="sec-contact" class="page-section glass-panel">
+      <div class="section-head split-head">
+        <div>
+          <h2>Bizga <span class="brush-yellow">murojaat</span></h2>
+          <p>Savol, hamkorlik yoki buyurtma uchun bevosita bog'laning:</p>
+        </div>
+        <button id="btn-contact-back" class="btn-ghost rand-anim">← Ortga qaytish</button>
+      </div>
+
+      <div class="contact-cards-grid">
+        <a href="tel:+998901234567" class="contact-card rand-anim">
+          <span class="c-num">1</span>
+          <strong>Telefon raqam</strong>
+          <span>+998 88 800 09 73</span>
+        </a>
+        <a href="https://t.me/Artishok_M" target="_blank" rel="noopener" class="contact-card rand-anim">
+          <span class="c-num">2</span>
+          <strong>Telegram profil</strong>
+          <span>@Artishok_M</span>
+        </a>
+        <a href="https://instagram.com/artishok_mc_" target="_blank" rel="noopener" class="contact-card rand-anim">
+          <span class="c-num">3</span>
+          <strong>Instagram profil</strong>
+          <span>@artishok_mc_</span>
+        </a>
+        <a href="https://facebook.com/artishok_mc" target="_blank" rel="noopener" class="contact-card rand-anim">
+          <span class="c-num">4</span>
+          <strong>Facebook</strong>
+          <span>Artishok Official</span>
+        </a>
+        <a href="https://discord.com/artishok_mc_01793" target="_blank" rel="noopener" class="contact-card rand-anim">
+          <span class="c-num">5</span>
+          <strong>Discord</strong>
+          <span>Artishok Community</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       BOTTOM-LEFT "SAXIYLAR UCHUN" VIRTUAL CARD + STEALTH ADMIN TRIGGERS
+       (Zero hover animation, zero sound, zero public warning on stealth triggers)
+  ========================================================== -->
+  <aside id="saxiylar-widget" class="saxiylar-box glass-panel" aria-label="Saxiylar uchun">
+    <div class="saxiylar-header">
+      <span class="saxiylar-title">SAXIYLAR UCHUN</span>
+      <!-- Stealth Decoy Exit Trigger (plain text, no hover/sound) -->
+      <span id="stealth-decoy-trigger" class="plain-stealth-mark">×</span>
+    </div>
+
+    <div class="card-number-plain"><mark>8600 4920 7714 2901</mark></div>
+
+    <!-- Realistic Virtual Plastic Card Graphic -->
+    <div id="virtual-bank-card" class="plastic-card" role="button" tabindex="0" title="Sadaqa / Qo'llab-quvvatlash uchun murojaat">
+      <div class="card-top-row">
+        <span class="card-chip"></span>
+        <span class="card-brand">UZCARD / HUMO</span>
+      </div>
+      <div class="card-digits">8600 •••• •••• 2901</div>
+      <div class="card-bottom-row">
+        <span class="card-holder">Hechkimbek H.</span>
+        <span class="card-exp">12/35</span>
+      </div>
+    </div>
+
+    <div class="saxiylar-foot">
+      <button id="btn-saxiylar-donate" class="saxiylar-action">Qo'llab-quvvatlash →</button>
+      <!-- Stealth Secret 'A' Trigger (plain static letter, no hover/sound) -->
+      <span id="stealth-admin-a" class="plain-stealth-a">A</span>
+    </div>
+  </aside>
+
+  <!-- =========================================================
+       MODALS: PROFILE, SETTINGS, ARTISHOK AI CHAT, STEALTH ADMIN & PRANK
+  ========================================================== -->
+  <!-- PROFILE MODAL (WITH MAX 3 GMAIL CHANGES) -->
+  <div id="modal-profile" class="modal-backdrop hidden">
+    <div class="modal-card glass-panel">
+      <div class="modal-head">
+        <h3>Shaxsiy Profil (<span class="archa-inline">🎄</span>)</h3>
+        <button class="modal-close" data-close="modal-profile">✕</button>
+      </div>
+      <div class="profile-summary">
+        <div id="modal-avatar-display" class="avatar-circle large">A</div>
+        <div>
+          <p><strong>Doimiy Ism:</strong> <span id="prof-name-val">—</span></p>
+          <p><strong>Nikneyma:</strong> <span id="prof-user-val">@—</span></p>
+          <p><strong>Joriy Gmail:</strong> <span id="prof-gmail-val">—</span></p>
+        </div>
+      </div>
+
+      <label class="btn-neon btn-pink rand-anim file-label full-w">
+        Profil rasmini yangilash
+        <input id="modal-avatar-input" type="file" accept="image/*" hidden />
+      </label>
+
+      <div class="gmail-change-box glass-sub">
+        <p class="warn-text" id="gmail-limit-warning">
+          Diqqat! Gmail manzilini ko'pi bilan 3 marta almashtira olasiz. Qolgan urinishlar: 3 ta.
+        </p>
+        <div class="inline-form">
+          <input id="new-gmail-input" type="email" placeholder="Yangi Gmail kiriting..." />
+          <button id="btn-change-gmail" class="btn-neon btn-yellow rand-anim">Almashtirish</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SETTINGS MODAL (SOZLAMALAR) -->
+  <div id="modal-settings" class="modal-backdrop hidden">
+    <div class="modal-card glass-panel">
+      <div class="modal-head">
+        <h3>Sozlamalar (Settings)</h3>
+        <button class="modal-close" data-close="modal-settings">✕</button>
+      </div>
+
+      <div class="settings-list">
+        <div class="setting-row">
+          <span>Interaktiv til (UZ / EN / RU)</span>
+          <div class="lang-pills">
+            <button class="pill-btn" data-lang="uz">UZ</button>
+            <button class="pill-btn" data-lang="en">EN</button>
+            <button class="pill-btn" data-lang="ru">RU</button>
+          </div>
+        </div>
+        <div class="setting-row">
+          <span>10+ Web Audio tovush effektlari</span>
+          <input id="toggle-sound" type="checkbox" checked />
+        </div>
+        <div class="setting-row">
+          <span>Tasodifiy 10+ tugma animatsiyalari</span>
+          <input id="toggle-anim" type="checkbox" checked />
+        </div>
+        <div class="setting-row">
+          <span>Dizaynni almashtirish</span>
+          <button id="btn-reopen-theme-picker" class="btn-neon btn-blue rand-anim">12+ Dizaynlar</button>
+        </div>
+        <div class="setting-row">
+          <span>Ma'lumotlarni eksport qilish (JSON)</span>
+          <button id="btn-export-data" class="btn-ghost rand-anim">Yuklab olish</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ARTISHOK AI MODAL (PRICING TIERS + UNLIMITED VOICE/TEXT CHAT + /fast + EXPLODING BUTTON) -->
+  <div id="modal-ai" class="modal-backdrop hidden">
+    <div class="modal-card ai-modal-shell glass-panel">
+      <div class="modal-head">
+        <div class="ai-title-cluster">
+          <span class="mini-pink-dot"></span>
+          <h3>Artishok AI — Intellektual Yordamchi</h3>
+        </div>
+        <button class="modal-close" data-close="modal-ai">✕</button>
+      </div>
+
+      <!-- 3 Pricing Tiers -->
+      <div class="ai-tiers-grid">
+        <div class="tier-card active-tier" data-tier="free">
+          <span class="tier-badge">Faol</span>
+          <h4>1. Tekin (Free)</h4>
+          <p class="tier-price">0$</p>
+          <small>Cheksiz suhbat, ovozli muloqot va /fast buyrug'i</small>
+        </div>
+        <div class="tier-card" data-tier="monthly">
+          <h4>2. Oylik Pro</h4>
+          <p class="tier-price">167$</p>
+          <small>Chuqur tahlil va maxsus studiya ustuvorligi</small>
+        </div>
+        <div class="tier-card" data-tier="yearly">
+          <h4>3. Yillik Ultra</h4>
+          <p class="tier-price">679$</p>
+          <small>Barcha VIP imkoniyatlar va shaxsiy yordamchi</small>
+        </div>
+      </div>
+
+      <!-- Chat Stream -->
+      <div id="ai-chat-messages" class="ai-chat-stream">
+        <div class="ai-msg bot">
+          Salom! Men <span class="ai-highlight">Artishok AI</span>man. Istalgan savolingizni yozing yoki dumaloq neon tugmani bosib ovoz orqali gaplashing. Tezkor 1 soniyalik javob uchun xabar boshiga <code>/fast</code> yozing!
+        </div>
+      </div>
+
+      <!-- Exploding & 10-Second Reassembling Continuous Animated Button -->
+      <div class="exploder-zone">
+        <button id="exploding-magic-btn" class="exploding-btn anim-pulse">
+          ✨ Sehrli Energiya Tugmasi (Bosing — portlaydi va 10s da yig'iladi!)
+        </button>
+        <div id="particle-stage" class="particle-stage" aria-hidden="true"></div>
+      </div>
+
+      <!-- Chat Input + Round Neon Color-Cycling Voice Button -->
+      <form id="ai-chat-form" class="ai-input-bar">
+        <button type="button" id="btn-voice-chat" class="round-neon-voice" title="Ovozli gaplashish (Speech)">
+          🎙
+        </button>
+        <input id="ai-prompt-input" type="text" placeholder="Savol yozing yoki /fast + savol kiriting..." required />
+        <button type="submit" class="btn-neon btn-pink rand-anim">Yuborish</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- STEALTH DECOY NOTICE MODAL -->
+  <div id="modal-decoy" class="modal-backdrop hidden">
+    <div class="modal-card glass-panel">
+      <h3>Tizim xabarnomasi</h3>
+      <p>Siz yordamchi chiqish tugmasini bosdingiz. Asosiy sahifaga qaytish uchun klaviaturadan <strong>ESC</strong> tugmasini bosing yoki quyidagi tugmadan foydalaning.</p>
+      <button class="btn-ghost" data-close="modal-decoy">Yopish (ESC)</button>
+    </div>
+  </div>
+
+  <!-- STEALTH ADMIN LOGIN MODAL -->
+  <div id="modal-admin-login" class="modal-backdrop hidden">
+    <div class="modal-card glass-panel">
+      <div class="modal-head">
+        <h3>Maxsus Kirish</h3>
+        <button class="modal-close" data-close="modal-admin-login">✕</button>
+      </div>
+      <form id="admin-auth-form" class="glass-form">
+        <input id="adm-nick" type="text" required placeholder="Nikname" />
+        <input id="adm-pass" type="password" required placeholder="Parol" />
+        <input id="adm-gmail" type="email" required placeholder="Gmail" />
+        <div class="btn-row">
+          <button type="submit" class="btn-neon btn-green">Kirish</button>
+          <button type="button" id="btn-admin-return-prank" class="btn-ghost">Saytga qaytish</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- FAKE HACKER PRANK OVERLAY (10 SECONDS) -->
+  <div id="hacker-prank-overlay" class="hacker-overlay hidden" role="alertdialog" aria-live="assertive">
+    <div class="hacker-box">
+      <div class="hacker-skull">⚠ TIZIM OGOHLANTIRUVI ⚠</div>
+      <h2>Sizning parollaringiz o'g'irlandi!</h2>
+      <p>Hackerlar tomonidan parolingiz o'g'irlandi. Barcha ma'lumotlar shifrlanmoqda...</p>
+      <div class="hacker-timer">Qolgan vaqt: <span id="hacker-countdown">10</span> soniya</div>
+      <pre id="hacker-matrix-log" class="hacker-log"></pre>
+      <button id="btn-exit-prank" class="btn-neon btn-red">Saytga qaytish</button>
+    </div>
+  </div>
+
+  <!-- FULL PERSISTENT NO-CODE + CODE ADMIN PANEL -->
+  <div id="modal-admin-panel" class="modal-backdrop hidden">
+    <div class="modal-card admin-dashboard glass-panel">
+      <div class="modal-head">
+        <h2>🛡 ARTISHOK BOSHQARUV PANELI (Admin)</h2>
+        <button class="modal-close" data-close="modal-admin-panel">✕</button>
+      </div>
+
+      <!-- User Stats & Captured Credentials Table -->
+      <div class="admin-stats-bar">
+        <div class="stat-box">
+          <span>Ro'yxatdan o'tgan foydalanuvchilar:</span>
+          <strong id="admin-user-count">0</strong>
+        </div>
+        <div class="stat-box">
+          <span>Saqlangan o'zgarishlar:</span>
+          <strong>LocalStorage (Doimiy)</strong>
+        </div>
+      </div>
+
+      <div class="admin-tabs">
+        <button class="adm-tab active" data-adm-pane="adm-users">Foydalanuvchilar & Gmail/Parol</button>
+        <button class="adm-tab" data-adm-pane="adm-nocode">No-Code Bo'lim va Reklama Qo'shish</button>
+        <button class="adm-tab" data-adm-pane="adm-code">Live HTML / CSS / JS Kod Muharriri</button>
+      </div>
+
+      <!-- Pane 1: Users & Passwords -->
+      <div id="adm-users" class="adm-pane active">
+        <div class="table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Ism</th>
+                <th>Nikneyma</th>
+                <th>Gmail</th>
+                <th>Parol (Test)</th>
+                <th>Usul</th>
+              </tr>
+            </thead>
+            <tbody id="admin-users-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Pane 2: No-Code Content & Ad Builder -->
+      <div id="adm-nocode" class="adm-pane">
+        <form id="nocode-add-form" class="glass-form">
+          <label>Qayerga qo'shilsin?</label>
+          <select id="nocode-zone">
+            <option value="above-header">Header tepasiga (Yuqori banner)</option>
+            <option value="below-header">Header ostiga (E'lon paneli)</option>
+            <option value="paid-ads">Reklama bo'limiga (Rasm + Havola)</option>
+          </select>
+          <input id="nocode-title" type="text" required placeholder="Sarlavha yoki e'lon matni" />
+          <input id="nocode-desc" type="text" placeholder="Qo'shimcha tavsif" />
+          <input id="nocode-img" type="url" placeholder="Rasm havolasi (ixtiyoriy https://...)" />
+          <input id="nocode-link" type="url" placeholder="Tugma havolasi (https://...)" />
+          <button type="submit" class="btn-neon btn-green">Saytga qo'shish va saqlash</button>
+        </form>
+        <div id="nocode-items-list" class="nocode-list"></div>
+      </div>
+
+      <!-- Pane 3: Live HTML / CSS / JS Code Override -->
+      <div id="adm-code" class="adm-pane">
+        <form id="live-code-form" class="glass-form">
+          <label>Maxsus HTML (Header ostiga qo'shiladi)</label>
+          <textarea id="custom-html-code" rows="3" placeholder="<div>Maxsus HTML blok...</div>"></textarea>
+          <label>Maxsus CSS (Jonli qo'llanadi)</label>
+          <textarea id="custom-css-code" rows="3" placeholder="/* Masalan: .hero-headline { letter-spacing: 2px; } */"></textarea>
+          <label>Maxsus JavaScript</label>
+          <textarea id="custom-js-code" rows="3" placeholder="// console.log('Admin JS faol');"></textarea>
+          <button type="submit" class="btn-neon btn-yellow">Kodni saqlash va ishga tushirish</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin Custom Style & HTML Mounts -->
+  <style id="admin-live-style"></style>
+  <div id="admin-live-html-mount"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

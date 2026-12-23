@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="uz" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Artishok ? premium saytlar, AI kurslar, YouTube va video xizmatlari. Donat / to'lov. $100-$1000.">
+  <title>ARTISHOK LAB ? Premium Web / AI / Media</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800;900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/tortinchi.css">
+</head>
+<body>
+  <div class="bg-layer" aria-hidden="true">
+    <canvas id="fx" class="fx"></canvas>
+    <div class="bg-grid"></div>
+    <div class="blob blob-a"></div>
+    <div class="blob blob-b"></div>
+    <div class="blob blob-c"></div>
+    <div class="noise"></div>
+  </div>
+
+  <header class="hdr">
+    <a class="brand" href="#home" data-go="home">
+      <img class="brand-logo" src="../assets/artishok-logo.png" alt="Artishok logo">
+      <span class="brand-name">ARTISHOK <em>LAB</em></span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <button class="nav-link" data-go="home" data-i18n="nav.home">Bosh sahifa</button>
+      <button class="nav-link" data-go="services" data-i18n="nav.services">Xizmatlar</button>
+      <button class="nav-link" data-go="audience" data-i18n="nav.audience">Auditoriya</button>
+      <button class="nav-link" data-go="result" data-i18n="nav.result">Natija</button>
+      <button class="nav-link" data-go="price" data-i18n="nav.price">Narx</button>
+      <button class="nav-link" data-go="contact" data-i18n="nav.contact">Aloqa</button>
+    </nav>
+    <div class="hdr-actions">
+      <div class="lang-switch" aria-label="Language">
+        <button class="chip" data-lang="uz">UZ</button>
+        <button class="chip" data-lang="en">EN</button>
+        <button class="chip" data-lang="ru">RU</button>
+      </div>
+      <button class="icon-btn" id="themeBtn" aria-label="Theme" title="Theme">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 3a9 9 0 100 18 7 7 0 010-14 9 9 0 000-4z" stroke="currentColor" stroke-width="1.5"/></svg>
+      </button>
+      <button class="icon-btn" id="soundBtn" aria-pressed="true" aria-label="Sound" title="Sound">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M4 9v6h3l4 4V5L7 9H4z" stroke="currentColor" stroke-width="1.5"/><path class="swaves" d="M16 9a4 4 0 010 6M19 6a8 8 0 010 12" stroke="currentColor" stroke-width="1.5"/></svg>
+      </button>
+      <button class="btn btn-solid magnet" data-go="contact"><span data-i18n="cta.start">Boshlash</span><i>?</i></button>
+      <button class="burger" id="burger" aria-label="Menu"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <div class="mm-inner">
+      <button class="mm-link" data-go="home" data-i18n="nav.home">Bosh sahifa</button>
+      <button class="mm-link" data-go="services" data-i18n="nav.services">Xizmatlar</button>
+      <button class="mm-link" data-go="audience" data-i18n="nav.audience">Auditoriya</button>
+      <button class="mm-link" data-go="result" data-i18n="nav.result">Natija</button>
+      <button class="mm-link" data-go="price" data-i18n="nav.price">Narx</button>
+      <button class="mm-link" data-go="contact" data-i18n="nav.contact">Aloqa</button>
+    </div>
+  </div>
+
+  <aside class="rail" aria-label="Sections">
+    <div class="rail-line"><div class="rail-fill" id="railFill"></div></div>
+    <button class="rail-dot active" data-go="home"><span>01</span></button>
+    <button class="rail-dot" data-go="services"><span>02</span></button>
+    <button class="rail-dot" data-go="audience"><span>03</span></button>
+    <button class="rail-dot" data-go="result"><span>04</span></button>
+    <button class="rail-dot" data-go="price"><span>05</span></button>
+    <button class="rail-dot" data-go="contact"><span>06</span></button>
+  </aside>
+
+  <main class="viewport" id="viewport">
+    <div class="world" id="world">
+
+      <!-- HOME -->
+      <section class="scene is-active" data-index="0" id="home">
+        <div class="scene-inner hero">
+          <div class="hero-copy">
+            <div class="eyebrow"><span class="ey-dot"></span><span data-i18n="hero.ey">ARTISHOK DIGITAL LAB</span></div>
+            <h1 class="hero-title">
+              <span class="line" data-i18n="hero.l1">HUDDI SHUNDAY</span>
+              <span class="line line-stroke" data-i18n="hero.l2">HATTODAN HAM ZO'R</span>
+              <span class="line line-grad"><span data-i18n="hero.l3">SAYT YARATAMIZ</span><span class="spark">?</span></span>
+            </h1>
+            <p class="hero-lead" data-i18n="hero.lead">Prime dizayn, 3D animatsiya, neon energiya va sotuvga ishlaydigan struktura. Biz sizning g'oyangizni pul ishlaydigan premium brendga aylantiramiz ? 100%.</p>
+            <div class="hero-cta">
+              <button class="btn btn-solid btn-lg magnet" data-go="price"><span data-i18n="hero.cta1">$100?$1000 paketlar</span><i>?</i></button>
+              <button class="btn btn-ghost btn-lg magnet" id="openDonate"><span data-i18n="hero.cta2">Donat / To'lov</span></button>
+            </div>
+            <div class="hero-badges">
+              <div class="hbadge"><span class="hbadge-k">18+</span><span data-i18n="hero.b1">kattalar auditoriyasi</span></div>
+              <div class="hbadge"><span class="hbadge-k">67+</span><span data-i18n="hero.b2">loyiha / ishonch</span></div>
+              <div class="hbadge"><span class="hbadge-k">50%</span><span data-i18n="hero.b3">birinchi 100 mijoz</span></div>
+            </div>
+          </div>
+          <div class="hero-visual">
+            <div class="hero-card tilt3d" id="heroCard">
+              <div class="hero-card-glow"></div>
+              <div class="hero-card-frame">
+                <img src="../assets/artishok-hero.png" alt="Artishok neon creative workspace" class="hero-img">
+                <div class="hero-card-overlay"></div>
+                <div class="float-tag ft-a"><span>WEB</span><strong>3D</strong></div>
+                <div class="float-tag ft-b"><span>AI</span><strong>POWER</strong></div>
+                <div class="float-tag ft-c"><span>MEDIA</span><strong>PRIME</strong></div>
+                <div class="hero-card-bottom">
+                  <img src="../assets/artishok-logo.png" alt="" class="mini-logo">
+                  <div>
+                    <strong>Artishok</strong>
+                    <span data-i18n="hero.card">Sayt ? AI ? YouTube ? Video</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="scroll-hint"><span class="wheel"><i></i></span><span data-i18n="hero.scroll">g'ildirak / swipe</span></div>
+      </section>
+
+      <!-- SERVICES -->
+      <section class="scene" data-index="1" id="services">
+        <div class="scene-inner">
+          <div class="sec-head">
+            <p class="eyebrow"><span class="ey-dot"></span><span data-i18n="svc.ey">02 / XIZMATLAR</span></p>
+            <h2 class="sec-title" data-i18n-html="svc.title">Hammasi bitta joyda. <span class="grad">Tanlang va o'sing.</span></h2>
+            <p class="sec-lead" data-i18n="svc.lead">Sayt, AI, YouTube, video yoki kurs ? sizga kerakli yo'nalishni tanlang. Qolganini Artishok premium qiladi.</p>
+          </div>
+          <div class="svc-grid">
+            <article class="card tilt3d">
+              <div class="card-top"><span class="card-ic">?</span><span class="card-n">01</span></div>
+              <h3 data-i18n="svc.1.t">Premium Web Sayt</h3>
+              <p data-i18n="svc.1.p">Biznesingiz uchun sotuvchi, 3D animatsiyali, neon va prime dizaynli sayt. Huddi shunday ? yoki undan ham zo'r.</p>
+              <div class="card-tags"><span>Landing</span><span>3D</span><span>Premium</span></div>
+            </article>
+            <article class="card tilt3d">
+              <div class="card-top"><span class="card-ic">?</span><span class="card-n">02</span></div>
+              <h3 data-i18n="svc.2.t">AI Kurs & Boshqaruv</h3>
+              <p data-i18n="svc.2.p">Sun'iy intellekt kursiga yoziling va AI larni qo'g'irchoqdek boshqaring. Amaliy, tushunarli, natijali.</p>
+              <div class="card-tags"><span>AI</span><span>Kurs</span><span>Amaliy</span></div>
+            </article>
+            <article class="card tilt3d">
+              <div class="card-top"><span class="card-ic">?</span><span class="card-n">03</span></div>
+              <h3 data-i18n="svc.3.t">YouTube Kanal Buyurtma</h3>
+              <p data-i18n="svc.3.p">YouTubedan pul topa oladigan kanalingizga buyurtma bering: strategiya, dizayn, kontent tizimi.</p>
+              <div class="card-tags"><span>YouTube</span><span>Monetizatsiya</span></div>
+            </article>
+            <article class="card tilt3d">
+              <div class="card-top"><span class="card-ic">?</span><span class="card-n">04</span></div>
+              <h3 data-i18n="svc.4.t">Prime Video & Media</h3>
+              <p data-i18n="svc.4.p">Prime sifatli videoga buyurtma bering. Brendingizga mos, e'tiborni tortadigan, professional natija.</p>
+              <div class="card-tags"><span>Video</span><span>Prime</span></div>
+            </article>
+            <article class="card tilt3d">
+              <div class="card-top"><span class="card-ic">?</span><span class="card-n">05</span></div>
+              <h3 data-i18n="svc.5.t">Web Sayt Kursi</h3>
+              <p data-i18n="svc.5.p">Web sayt yaratish kursiga yoziling. Noldan real loyiha va daromadgacha yo'l.</p>
+              <div class="card-tags"><span>Web</span><span>Kurs</span></div>
+            </article>
+            <article class="card tilt3d card-accent">
+              <div class="card-top"><span class="card-ic">?</span><span class="card-n">06</span></div>
+              <h3 data-i18n="svc.6.t">Donat / To'lov</h3>
+              <p data-i18n="svc.6.p">Artishok loyihalarini qo'llab-quvvatlang. Karta orqali xavfsiz va oson to'lov.</p>
+              <button class="btn btn-ghost btn-sm magnet" id="openDonate2"><span data-i18n="svc.6.btn">To'lov qilish</span></button>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- AUDIENCE -->
+      <section class="scene" data-index="2" id="audience">
+        <div class="scene-inner">
+          <div class="split">
+            <div class="split-left">
+              <p class="eyebrow"><span class="ey-dot"></span><span data-i18n="aud.ey">03 / AUDITORIYA</span></p>
+              <h2 class="sec-title" data-i18n-html="aud.title">Kimlar uchun? <span class="grad">Ambitsiyali kattalar uchun.</span></h2>
+              <p class="sec-lead" data-i18n="aud.lead">18+ auditoriya: biznes egalari, ijodkorlar, bloggerlar va pul ishlashni jiddiy oladiganlar. Agar siz o'sishni xohlasangiz ? bu joy siz uchun.</p>
+              <div class="aud-pills">
+                <span class="pill">18+</span>
+                <span class="pill" data-i18n="aud.p1">Biznes egalari</span>
+                <span class="pill" data-i18n="aud.p2">Blogerlar</span>
+                <span class="pill" data-i18n="aud.p3">Startaplar</span>
+                <span class="pill" data-i18n="aud.p4">Kurs sotuvchilar</span>
+                <span class="pill" data-i18n="aud.p5">Freelancerlar</span>
+              </div>
+              <div class="manifesto tilt3d">
+                <div class="manifesto-top">
+                  <img src="../assets/artishok-logo.png" alt="" class="manifesto-logo">
+                  <div class="manifesto-badge">67+</div>
+                </div>
+                <p class="manifesto-text" data-i18n="aud.manifesto">Siz bu saytdan o'zingizga kerakli sayt yarattirishingiz, Sun'iy intellekt AI kursiga yozilib AI larni qo'g'irchoqdek boshqarishingiz, YouTubedan pul topa oladigan kanalingizga buyurtma berishingiz, Prime sifatli videoga buyurtma berishingiz, eng kerakli saytlarni o'rganishingiz, Web sayt yaratish kursiga yozilishingiz mumkin bo'ladi. Hohlaganingizni tanlang ? va aloqa uchun: <b>TG @Artishok_M</b></p>
+              </div>
+            </div>
+            <div class="split-right">
+              <div class="orbit-wrap">
+                <div class="orbit-ring r1"></div>
+                <div class="orbit-ring r2"></div>
+                <div class="orbit-ring r3"></div>
+                <div class="orbit-center">
+                  <img src="../assets/artishok-logo.png" alt="Artishok">
+                  <span>ARTISHOK</span>
+                </div>
+                <div class="orbit-node n1"><span>Web</span></div>
+                <div class="orbit-node n2"><span>AI</span></div>
+                <div class="orbit-node n3"><span>YouTube</span></div>
+                <div class="orbit-node n4"><span>Video</span></div>
+                <div class="orbit-node n5"><span>$$$</span></div>
+                <div class="orbit-node n6"><span>18+</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- RESULT -->
+      <section class="scene" data-index="3" id="result">
+        <div class="scene-inner">
+          <div class="sec-head row">
+            <div>
+              <p class="eyebrow"><span class="ey-dot"></span><span data-i18n="res.ey">04 / NATIJA</span></p>
+              <h2 class="sec-title" data-i18n-html="res.title">Puliga arziydi. <span class="grad">Hatto ortig'iga ham.</span></h2>
+            </div>
+            <p class="sec-lead" data-i18n="res.lead">Biz "shunchaki sayt" qilmaymiz. Biz ishonch, brend va sotuv beradigan premium tajriba yaratamiz.</p>
+          </div>
+          <div class="result-grid">
+            <div class="result-show tilt3d">
+              <div class="browser">
+                <div class="browser-top"><span class="dots"><i></i><i></i><i></i></span><span class="url">artishok.lab/premium</span><span class="live">LIVE</span></div>
+                <div class="browser-body">
+                  <div class="metric-row">
+                    <div class="metric"><span class="metric-k" data-i18n="res.m1">Mijoz ishonchi</span><strong class="count" data-target="98" data-suf="%">0%</strong></div>
+                    <div class="metric"><span class="metric-k" data-i18n="res.m2">Dizayn ta'siri</span><strong class="count" data-target="10" data-suf="/10">0/10</strong></div>
+                    <div class="metric"><span class="metric-k" data-i18n="res.m3">Tezlik hissi</span><strong class="count" data-target="100" data-suf="%">0%</strong></div>
+                  </div>
+                  <div class="bars">
+                    <div class="bar"><span data-i18n="res.b1">Brend qiymati</span><div class="track"><i style="--w:95%"></i></div></div>
+                    <div class="bar"><span data-i18n="res.b2">Konversiya</span><div class="track"><i style="--w:88%"></i></div></div>
+                    <div class="bar"><span data-i18n="res.b3">Premium hissi</span><div class="track"><i style="--w:100%"></i></div></div>
+                  </div>
+                  <div class="ticker" aria-hidden="true">
+                    <div class="ticker-track">
+                      <span>ARTISHOK</span><span class="star">?</span><span>PREMIUM</span><span class="star">?</span><span>3D</span><span class="star">?</span><span>NEON</span><span class="star">?</span><span>WEB</span><span class="star">?</span><span>AI</span><span class="star">?</span><span>YOUTUBE</span><span class="star">?</span>
+                      <span>ARTISHOK</span><span class="star">?</span><span>PREMIUM</span><span class="star">?</span><span>3D</span><span class="star">?</span><span>NEON</span><span class="star">?</span><span>WEB</span><span class="star">?</span><span>AI</span><span class="star">?</span><span>YOUTUBE</span><span class="star">?</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="stamp" data-i18n="res.stamp">100% NATIJA</div>
+            </div>
+            <div class="result-points">
+              <div class="point"><span class="point-n">A</span><div><h4 data-i18n="res.p1.t">Prime dizayn</h4><p data-i18n="res.p1.p">O'qishga oson, toza ierarxiya, lekin jonli va neon.</p></div></div>
+              <div class="point"><span class="point-n">B</span><div><h4 data-i18n="res.p2.t">3D + animatsiya</h4><p data-i18n="res.p2.p">Har bir harakat ma'noli, "crazy" elementlar o'z joyida.</p></div></div>
+              <div class="point"><span class="point-n">C</span><div><h4 data-i18n="res.p3.t">Sotuvga yo'naltirilgan</h4><p data-i18n="res.p3.p">Tugma, taklif va aloqa ? mijozni harakatga olib keladi.</p></div></div>
+              <div class="point"><span class="point-n">D</span><div><h4 data-i18n="res.p4.t">Sizning brendingiz</h4><p data-i18n="res.p4.p">Logo, rang, ovoz va uslub ? hammasi sizga mos.</p></div></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PRICE -->
+      <section class="scene" data-index="4" id="price">
+        <div class="scene-inner">
+          <div class="price-layout">
+            <div class="price-copy">
+              <p class="eyebrow"><span class="ey-dot"></span><span data-i18n="pr.ey">05 / NARX</span></p>
+              <h2 class="sec-title" data-i18n-html="pr.title">Aniq narx. <span class="grad">Premium qiymat.</span></h2>
+              <p class="sec-lead" data-i18n="pr.lead">Loyihangizga qarab $100 dan $1000 gacha. Qaysi paketni tanlamang ? natija premium bo'ladi.</p>
+
+              <div class="offer-banner tilt3d">
+                <div class="offer-fire">??</div>
+                <div class="offer-txt">
+                  <strong data-i18n="pr.offer.t">Birinchi 100 ta mijoz uchun 50% chegirma!</strong>
+                  <p data-i18n="pr.offer.p">Shoshiling ? joylar soni cheklangan.</p>
+                </div>
+                <div class="offer-prices">
+                  <span class="old">$200</span>
+                  <span class="new">$100</span>
+                </div>
+              </div>
+
+              <div class="pay-box">
+                <div class="pay-box-head">
+                  <span class="pay-ic">??</span>
+                  <div>
+                    <strong data-i18n="pr.pay.t">Karta orqali to'lov / Donat</strong>
+                    <p data-i18n="pr.pay.p">Qudratov M (plastic karta egasi)</p>
+                  </div>
+                </div>
+                <div class="copy-row">
+                  <input id="cardNumber" class="copy-input" value="8600 XXXX XXXX XXXX" readonly>
+                  <button class="btn btn-ghost btn-sm magnet" id="copyCard"><span data-i18n="pr.copy">Nusxa olish</span></button>
+                </div>
+                <p class="pay-note" data-i18n="pr.pay.note">* Karta raqamini o'zingizning raqamingizga almashtiring (HTML ichida). To'lovdan so'ng skrinshotni Telegramga yuboring.</p>
+              </div>
+            </div>
+
+            <div class="price-cards">
+              <article class="p-card tilt3d">
+                <div class="p-card-top"><span class="p-badge">START</span><span class="p-range" data-i18n="pr.c1.r">kichik loyiha</span></div>
+                <div class="p-amount"><span class="p-cur">$</span><span class="p-num">100</span><span class="p-from" data-i18n="pr.from">dan</span></div>
+                <p class="p-desc" data-i18n="pr.c1.d">Tez va sifatli start: landing, vizitka, promo sahifa.</p>
+                <ul class="p-list">
+                  <li><span class="chk">?</span><span data-i18n="pr.c1.1">1 sahifali premium landing</span></li>
+                  <li><span class="chk">?</span><span data-i18n="pr.c1.2">Mobil moslashuv</span></li>
+                  <li><span class="chk">?</span><span data-i18n="pr.c1.3">CTA + aloqa tugmalari</span></li>
+                  <li><span class="chk">?</span><span data-i18n="pr.c1.4">Neon animatsiya</span></li>
+                </ul>
+                <button class="btn btn-ghost btn-full magnet" data-go="contact"><span data-i18n="pr.choose">Tanlash</span></button>
+              </article>
+
+              <article class="p-card p-card-featured tilt3d">
+                <div class="p-glow"></div>
+                <div class="p-card-top"><span class="p-badge hot">PRO / BEST</span><span class="p-range" data-i18n="pr.c2.r">eng mashhur</span></div>
+                <div class="p-amount"><span class="p-cur">$</span><span class="p-num">200</span><span class="p-from" data-i18n="pr.from">dan</span></div>
+                <p class="p-desc" data-i18n="pr.c2.d">Biznes uchun eng zo'r tanlov: to'liq premium sayt.</p>
+                <ul class="p-list">
+                  <li><span class="chk">?</span><span data-i18n="pr.c2.1">Ko'p bo'limli 3D sayt</span></li>
+                  <li><span class="chk">?</span><span data-i18n="pr.c2.2">Brend dizayn + animatsiya</span></li>
+                  <li><span class="chk">?</span><span data-i18n="pr.c2.3">Sotuvga yo'naltirilgan struktura</span></li>
+                  <li><span class="chk">?</span><span data-i18n="pr.c2.4">Telegram/Instagram/YouTube CTA</span></li>
+                  <li><span class="chk">?</span><span data-i18n="pr.c2.5">Ovozli premium interaktiv</span></li>
+                </ul>
+                <button class="btn btn-solid btn-full magnet" data-go="contact"><span data-i18n="pr.choose">Tanlash</span></button>
+              </article>
+
+              <article class="p-card tilt3d">
+                <div class="p-card-top"><span class="p-badge">LEGEND</span><span class="p-range" data-i18n="pr.c3.r">maxsus loyiha</span></div>
+                <div class="p-amount"><span class="p-cur">$</span><span class="p-num">1000</span><span class="p-from" data-i18n="pr.upto">gacha</span></div>
+                <p class="p-desc" data-i18n="pr.c3.d">Katta brend, murakkab 3D, maxsus effektlar va to'liq tizim.</p>
+                <ul class="p-list">
+                  <li><span class="chk">?</span><span data-i18n="pr.c3.1">Maxsus 3D / crazy animatsiya</span></li>
+                  <li><span class="chk">?</span><span data-i18n="pr.c3.2">Ko'p sahifa / to'liq ekotizim</span></li>
+                  <li><span class="chk">?</span><span data-i18n="pr.c3.3">Brand + media + strategiya</span></li>
+                  <li><span class="chk">?</span><span data-i18n="pr.c3.4">Individual premium yondashuv</span></li>
+                </ul>
+                <button class="btn btn-ghost btn-full magnet" data-go="contact"><span data-i18n="pr.choose">Tanlash</span></button>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTACT -->
+      <section class="scene" data-index="5" id="contact">
+        <div class="scene-inner">
+          <div class="contact-layout">
+            <div class="contact-copy">
+              <p class="eyebrow"><span class="ey-dot"></span><span data-i18n="ct.ey">06 / ALOQA</span></p>
+              <h2 class="sec-title" data-i18n-html="ct.title">G'oyangiz bormi? <span class="grad">Biz uni portlatamiz.</span></h2>
+              <p class="sec-lead" data-i18n="ct.lead">Biz sizga huddi shunday ? hattoki bundan ham zo'r saytni 100% yaratib beramiz. Hoziroq yozing.</p>
+
+              <div class="contact-channels">
+                <a class="channel magnet" href="https://t.me/Artishok_M" target="_blank" rel="noopener">
+                  <span class="ch-ic tg"> 
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M21 5L3 12l7 2 2 7 9-16z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+                  </span>
+                  <span class="ch-t"><strong>Telegram</strong><small>@Artishok_M</small></span>
+                  <span class="ch-arr">?</span>
+                </a>
+                <a class="channel magnet" href="https://instagram.com/artishok_mc_" target="_blank" rel="noopener">
+                  <span class="ch-ic ig">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.5"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+                  </span>
+                  <span class="ch-t"><strong>Instagram</strong><small>@artishok_mc_</small></span>
+                  <span class="ch-arr">?</span>
+                </a>
+                <a class="channel magnet" href="https://youtube.com/@Artishok_MC" target="_blank" rel="noopener">
+                  <span class="ch-ic yt">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M23 12s0-3.2-.4-4.7a2.5 2.5 0 00-1.8-1.8C19.2 5 12 5 12 5s-7.2 0-8.8.5a2.5 2.5 0 00-1.8 1.8C1 8.8 1 12 1 12s0 3.2.4 4.7a2.5 2.5 0 001.8 1.8c1.6.5 8.8.5 8.8.5s7.2 0 8.8-.5a2.5 2.5 0 001.8-1.8c.4-1.5.4-4.7.4-4.7z" stroke="currentColor" stroke-width="1.5"/><path d="M10 15l5-3-5-3v6z" fill="currentColor"/></svg>
+                  </span>
+                  <span class="ch-t"><strong>YouTube</strong><small>@Artishok_MC</small></span>
+                  <span class="ch-arr">?</span>
+                </a>
+                <a class="channel magnet" href="tel:+998919480243">
+                  <span class="ch-ic ph">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M22 16.9v3a2 2 0 01-2.18 2 19.8 19.8 0 01-8.63-3.07A19.5 19.5 0 013.17 10.8 19.8 19.8 0 01.11 2.14 2 2 0 012.1.04h3a2 2 0 012 1.72c.13 1 .37 1.98.72 2.92a2 2 0 01-.45 2.11L6.1 8.09a16 16 0 006.82 6.82l1.27-1.27a2 2 0 012.11-.45c.94.35 1.92.59 2.92.72a2 2 0 011.72 2.01z" stroke="currentColor" stroke-width="1.5"/></svg>
+                  </span>
+                  <span class="ch-t"><strong data-i18n="ct.phone">Telefon</strong><small>+998 91 948 02 43</small></span>
+                  <span class="ch-arr">?</span>
+                </a>
+              </div>
+              <div class="contact-mini">
+                <span>+998 97 800 09 73</span>
+                <span class="dot-sep"></span>
+                <span>@Artishok_M</span>
+              </div>
+            </div>
+
+            <div class="contact-form-wrap">
+              <form class="cform" id="orderForm" novalidate>
+                <div class="cform-head">
+                  <h3 data-i18n="ct.form.t">Buyurtma / Donat</h3>
+                  <span class="cform-badge">100% PREMIUM</span>
+                </div>
+                <label class="cf"><span data-i18n="ct.form.name">Ism</span><input name="name" type="text" placeholder="Ismingiz / Your name" required></label>
+                <label class="cf"><span data-i18n="ct.form.type">Xizmat turi</span>
+                  <select name="service">
+                    <option value="Premium Web Sayt">Premium Web Sayt</option>
+                    <option value="AI Kurs">AI Kurs / AI boshqaruv</option>
+                    <option value="YouTube kanal">YouTube kanal buyurtma</option>
+                    <option value="Prime Video">Prime Video</option>
+                    <option value="Web kurs">Web sayt yaratish kursi</option>
+                    <option value="Donat/To'lov">Donat / To'lov</option>
+                  </select>
+                </label>
+                <label class="cf"><span data-i18n="ct.form.budget">Byudjet</span>
+                  <select name="budget">
+                    <option value="$100 - $200">$100 - $200</option>
+                    <option value="$200 - $500">$200 - $500</option>
+                    <option value="$500 - $1000">$500 - $1000</option>
+                    <option value="Donat">Donat (ixtiyoriy)</option>
+                  </select>
+                </label>
+                <label class="cf"><span data-i18n="ct.form.msg">Xabar</span><textarea name="message" rows="4" placeholder="Loyiha haqida yozing..."></textarea></label>
+                <button type="submit" class="btn btn-solid btn-full magnet"><span data-i18n="ct.form.send">Telegramga yuborish</span><i>?</i></button>
+                <p class="cform-note" id="formNote" data-i18n="ct.form.note">Tugma bosilganda Telegram ochiladi.</p>
+              </form>
+            </div>
+          </div>
+          <footer class="foot">
+            <div class="foot-left">
+              <img src="../assets/artishok-logo.png" alt="" class="foot-logo">
+              <span>? 2026 ARTISHOK LAB</span>
+            </div>
+            <div class="foot-mid" data-i18n="foot.mid">Biz sizga bundan ham zo'r saytni 100% yaratib beramiz.</div>
+            <div class="foot-links">
+              <a href="https://t.me/Artishok_M" target="_blank" rel="noopener">TG</a>
+              <a href="https://instagram.com/artishok_mc_" target="_blank" rel="noopener">IG</a>
+              <a href="https://youtube.com/@Artishok_MC" target="_blank" rel="noopener">YT</a>
+            </div>
+          </footer>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Donate modal -->
+  <div class="modal" id="donateModal" aria-hidden="true">
+    <div class="modal-backdrop" id="modalBackdrop"></div>
+    <div class="modal-panel" role="dialog" aria-modal="true" aria-label="Donat">
+      <button class="modal-close" id="modalClose" aria-label="Close">?</button>
+      <div class="modal-badge">ARTISHOK DONAT</div>
+      <h3 data-i18n="don.t">Loyihani qo'llab-quvvatlang</h3>
+      <p data-i18n="don.p">Karta orqali to'lov qiling va skrinshotni Telegramga yuboring. Rahmat!</p>
+      <div class="don-card">
+        <div class="don-card-top"><span>PLASTIC CARD</span><span class="don-chip"></span></div>
+        <div class="don-num" id="donNum">8600 0000 0000 0000</div>
+        <div class="don-name"><span data-i18n="don.owner">Karta egasi</span><strong>Qudratov M</strong></div>
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-solid magnet" id="copyCard2"><span data-i18n="pr.copy">Nusxa olish</span></button>
+        <a class="btn btn-ghost magnet" href="https://t.me/Artishok_M" target="_blank" rel="noopener"><span>Telegram</span><i>?</i></a>
+      </div>
+      <p class="modal-note" data-i18n="don.note">Karta raqamini HTML faylda o'zgartiring. To'lovdan keyin: @Artishok_M</p>
+    </div>
+  </div>
+
+  <script src="../js/tortinchi.js"></script>
+</body>
+</html>
